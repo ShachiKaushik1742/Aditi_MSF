@@ -582,40 +582,73 @@ def ensure_report_insight_lines(report: str, outputs: dict[str, str]) -> str:
     return result
 
 
-def deterministic_manager_report(outputs: dict[str, str]) -> tuple[str, list[dict[str, str]]]:
-    """Compile saved role text when the final Manager response is not valid JSON.
+def extract_role_section(text: str, heading: str) -> str:
+    """Return one explicitly headed section from a role output."""
+    lines = text.splitlines()
+    for index, line in enumerate(lines):
+        match = re.match(r"^(#{1,6})\s+(.+?)\s*#*\s*$", line.strip())
+        if not match or match.group(2).strip().casefold() != heading.casefold():
+            continue
+        level = len(match.group(1))
+        end = len(lines)
+        for next_index in range(index + 1, len(lines)):
+            next_heading = re.match(r"^(#{1,6})\s+", lines[next_index].strip())
+            if next_heading and len(next_heading.group(1)) <= level:
+                end = next_index
+                break
+        return "\n".join(lines[index + 1 : end]).strip()
+    return ""
 
-    The fallback does not rewrite or calculate a claim. It places each saved role
-    output once under the required report headings so the verifier and evidence
-    hook can still inspect the model text.
+
+def has_substantive_section(text: str) -> bool:
+    """Reject empty sections and common placeholder-only responses."""
+    content = "\n".join(
+        line for line in text.splitlines()
+        if not line.strip().startswith("Insight:")
+    ).strip()
+    normalized = re.sub(r"[\s*_`#]", "", content).casefold().rstrip(".")
+    return bool(content) and normalized not in {
+        "na",
+        "none",
+        "notavailable",
+        "noseparateclaimwassuppliedforthispart",
+        "unverified",
+    }
+
+
+def deterministic_manager_report(outputs: dict[str, str]) -> tuple[str, list[dict[str, str]]]:
+    """Compile role sections without treating missing content as a pass.
+
+    The fallback copies only content under the exact required heading in its
+    responsible role's saved output. Missing or placeholder-only sections stay
+    visibly unverified and receive a failing Manager check.
     """
-    research = outputs.get("Research Analyst", "").strip()
-    financial = outputs.get("Financial Analyst", "").strip()
-    advisor = outputs.get("Investment Advisor", "").strip()
-    report = "\n\n".join(
-        (
-            "## Overview\n\n" + research,
-            "## Market Positioning and Growth Outlook\n\nNo separate claim was supplied for this part.",
-            "## Valuation Insights\n\n" + financial,
-            "## Future Developments and Strategic Recommendations\n\nNo separate claim was supplied for this part.",
-            "## Investment Recommendation\n\n" + advisor,
-        )
+    section_owners = (
+        ("Overview", "Research Analyst"),
+        ("Market Positioning and Growth Outlook", "Research Analyst"),
+        ("Valuation Insights", "Financial Analyst"),
+        ("Future Developments and Strategic Recommendations", "Research Analyst"),
+        ("Investment Recommendation", "Investment Advisor"),
     )
-    checks = [
-        {
+    report_parts: list[str] = []
+    checks: list[dict[str, str]] = []
+    for part, role in section_owners:
+        body = extract_role_section(outputs.get(role, ""), part)
+        substantive = has_substantive_section(body)
+        if not substantive:
+            body = (
+                f"Unverified: substantive content for this required part was not supplied "
+                f"under the {role}'s `## {part}` heading."
+            )
+        report_parts.append(f"## {part}\n\n{body}")
+        checks.append({
             "part": part,
-            "status": "pass",
+            "status": "pass" if substantive else "fail",
             "responsible_role": role,
-            "problem": "",
-        }
-        for part, role in (
-            ("Overview", "Research Analyst"),
-            ("Market Positioning and Growth Outlook", "Research Analyst"),
-            ("Valuation Insights", "Financial Analyst"),
-            ("Future Developments and Strategic Recommendations", "Research Analyst"),
-            ("Investment Recommendation", "Investment Advisor"),
-        )
-    ]
+            "problem": "" if substantive else f"Substantive section content is missing from {role}'s output.",
+        })
+    report = "\n\n".join(report_parts)
+    report = ensure_report_insight_lines(report, outputs)
     return report, enforce_insight_checks(checks, report, outputs)
 
 
@@ -1306,7 +1339,12 @@ def mark_rows(items: list[dict[str, Any]], model_result: dict[str, Any] | None) 
     return rows
 
 
-def render_verified_report(report: str, rows: list[dict[str, str]], status: str) -> str:
+def render_verified_report(
+    report: str,
+    rows: list[dict[str, str]],
+    status: str,
+    manager_checks: list[dict[str, str]] | None = None,
+) -> str:
     lines = report.splitlines()
     first = lines[0] if lines else "Filings read: source list unavailable"
     run_time = lines[1] if len(lines) > 1 and lines[1].startswith("Run time:") else "Run time: not recorded"
@@ -1316,9 +1354,24 @@ def render_verified_report(report: str, rows: list[dict[str, str]], status: str)
         "",
         f"Verifier model status: {status}",
         "",
+    ]
+    manager_failures = [
+        str(item.get("part", "unknown part"))
+        for item in (manager_checks or [])
+        if str(item.get("status", "")).lower() not in {"pass", "passed", "ok"}
+    ]
+    if manager_failures:
+        table.extend([
+            "Strategy Manager status: FAILED — report remains unverified.",
+            "Failed parts: " + ", ".join(manager_failures),
+            "",
+        ])
+    elif manager_checks:
+        table.extend(["Strategy Manager status: all required parts passed.", ""])
+    table.extend([
         "| ID | Mark | Claim | Finding or correction |",
         "|---|---|---|---|",
-    ]
+    ])
     if not rows:
         table.append("| — | unsupported | No numeric claims were found outside Investment Recommendation. | — |")
     for row in rows:
@@ -1340,6 +1393,8 @@ def run_verifier(state: TeamState) -> dict[str, Any]:
         raise FileNotFoundError(f"No report file found in saved run: {run_dir}")
     report = report_path.read_text(encoding="utf-8", errors="replace")
     filings = desk_app.read_json(run_dir / "filings.json")
+    manager_checks_path = run_dir / "manager_checks.json"
+    manager_checks = desk_app.read_json(manager_checks_path) if manager_checks_path.is_file() else []
     evidence = verifier_evidence(report, run_dir, filings)
     facts = desk_app.read_json(run_dir / "facts.json")
     metadata_path = run_dir / "run_metadata.json"
@@ -1448,7 +1503,7 @@ def run_verifier(state: TeamState) -> dict[str, Any]:
         status = f"model unavailable: {type(exc).__name__}: {exc}"
         save_node_event(run_dir, "Verifier", attempt, payload, {"error": repr(exc)})
     rows = mark_rows(evidence, model_result)
-    verified_report = render_verified_report(report, rows, status)
+    verified_report = render_verified_report(report, rows, status, manager_checks)
     verified_path = run_dir / "verified_report.md"
     verified_path.write_text(verified_report, encoding="utf-8")
     save_json(run_dir / "verification_items.json", evidence)
@@ -1459,6 +1514,7 @@ def run_verifier(state: TeamState) -> dict[str, Any]:
         "verification_items": evidence,
         "verification_rows": rows,
         "verifier_status": status,
+        "manager_checks": manager_checks,
         "node_counts": counts,
     }
 

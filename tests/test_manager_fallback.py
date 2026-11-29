@@ -6,15 +6,32 @@ import agent_team
 class ManagerFallbackTests(unittest.TestCase):
     def test_fallback_preserves_each_role_once_and_all_headings(self):
         outputs = {
-            "Research Analyst": "Research claim.\n\nInsight: Research claim; filing.txt, line 10.",
-            "Financial Analyst": "Financial claim.\n\nInsight: Financial claim; filing.txt, line 20.",
-            "Investment Advisor": "Advisor claim.\n\nInsight: Advisor claim; filing.txt, line 30.",
+            "Research Analyst": (
+                "### Overview\nResearch overview claim.\n\n"
+                "### Market Positioning and Growth Outlook\nResearch positioning claim.\n\n"
+                "### Future Developments and Strategic Recommendations\nResearch outlook claim.\n\n"
+                "Insight: Research claim; filing.txt, line 10."
+            ),
+            "Financial Analyst": (
+                "## Valuation Insights\nFinancial claim.\n\n"
+                "Insight: Financial claim; filing.txt, line 20."
+            ),
+            "Investment Advisor": (
+                "## Investment Recommendation\nAdvisor claim.\n\n"
+                "Insight: Advisor claim; filing.txt, line 30."
+            ),
         }
 
         report, checks = agent_team.deterministic_manager_report(outputs)
 
-        for output in outputs.values():
-            self.assertEqual(report.count(output), 1)
+        for claim in (
+            "Research overview claim.",
+            "Research positioning claim.",
+            "Research outlook claim.",
+            "Financial claim.",
+            "Advisor claim.",
+        ):
+            self.assertEqual(report.count(claim), 1)
         for heading in (
             "## Overview",
             "## Market Positioning and Growth Outlook",
@@ -25,14 +42,68 @@ class ManagerFallbackTests(unittest.TestCase):
             self.assertIn(heading, report)
         self.assertTrue(all(item["status"] == "pass" for item in checks))
 
-    def test_fallback_text_is_valid_input_to_report_parser(self):
+    def test_missing_sections_fail_and_remain_unverified(self):
         outputs = {
-            "Research Analyst": "Research.\n\nInsight: Research; filing.txt, line 10.",
-            "Financial Analyst": "Financial.\n\nInsight: Financial; filing.txt, line 20.",
-            "Investment Advisor": "Advisor.\n\nInsight: Advisor; filing.txt, line 30.",
+            "Research Analyst": (
+                "### Overview\nResearch overview claim.\n\n"
+                "### Market Positioning and Growth Outlook\nResearch positioning claim.\n\n"
+                "Insight: Research claim; filing.txt, line 10."
+            ),
+            "Financial Analyst": (
+                "## Valuation Insights\nFinancial claim.\n\n"
+                "Insight: Financial claim; filing.txt, line 20."
+            ),
+            "Investment Advisor": (
+                "## Investment Recommendation\nAdvisor claim.\n\n"
+                "Insight: Advisor claim; filing.txt, line 30."
+            ),
         }
-        report, _checks = agent_team.deterministic_manager_report(outputs)
+
+        report, checks = agent_team.deterministic_manager_report(outputs)
+
         self.assertEqual(report.count("Insight:"), 3)
+        self.assertIn("Unverified: substantive content", report)
+        self.assertNotIn("No separate claim was supplied", report)
+        future_check = next(
+            item for item in checks
+            if item["part"] == "Future Developments and Strategic Recommendations"
+        )
+        self.assertEqual(future_check["status"], "fail")
+        self.assertIn("substantive section content is missing", future_check["problem"].lower())
+
+    def test_placeholder_only_section_does_not_pass(self):
+        outputs = {
+            "Research Analyst": (
+                "### Overview\nResearch overview claim.\n\n"
+                "### Market Positioning and Growth Outlook\n"
+                "No separate claim was supplied for this part.\n\n"
+                "### Future Developments and Strategic Recommendations\nResearch outlook claim.\n\n"
+                "Insight: Research claim; filing.txt, line 10."
+            ),
+            "Financial Analyst": "## Valuation Insights\nFinancial claim.",
+            "Investment Advisor": "## Investment Recommendation\nAdvisor claim.",
+        }
+
+        _report, checks = agent_team.deterministic_manager_report(outputs)
+
+        positioning_check = next(
+            item for item in checks
+            if item["part"] == "Market Positioning and Growth Outlook"
+        )
+        self.assertEqual(positioning_check["status"], "fail")
+
+    def test_verified_report_discloses_failed_manager_parts(self):
+        report = "Filings read: 8-K\nRun time: now\n\n## Overview\nText."
+        verified = agent_team.render_verified_report(
+            report,
+            [],
+            "complete",
+            [{"part": "Market Positioning and Growth Outlook", "status": "fail"}],
+        )
+
+        self.assertIn("Strategy Manager status: FAILED", verified)
+        self.assertIn("report remains unverified", verified)
+        self.assertIn("Market Positioning and Growth Outlook", verified)
 
     def test_exact_fact_evidence_controls_model_scale_error(self):
         items = [{
