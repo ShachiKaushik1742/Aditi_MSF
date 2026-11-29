@@ -1,1 +1,97 @@
-# Aditi_MSF
+# Aditi_MSF — SEC Equity Research Desk
+
+This repository contains a Python research desk. It reads SEC filings, runs the fixed agent workflow, builds a worksheet, and checks the report with evidence hooks. It also provides a local Streamlit page.
+
+## Requirements
+
+- Windows, macOS, or Linux
+- Python 3.11 or newer
+- Git
+- An API key that is authorized for Purdue GenAI Studio
+- A SEC User-Agent string with your name and email address
+
+The agent calls Purdue GenAI Studio with the OpenAI-compatible API. It reads the API key, model name, and SEC User-Agent from a local `.env` file.
+
+## Fresh setup
+
+Open PowerShell, Terminal, or a shell. Clone the repository and enter its folder:
+
+```powershell
+git clone https://github.com/anahane-24/Aditi_MSF.git
+cd Aditi_MSF
+```
+
+Create and activate a virtual environment, then install the desk and page packages:
+
+```powershell
+python -m venv .venv
+```
+
+On Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+On macOS or Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+Install the packages:
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+## Configure local settings
+
+Create a file named `.env` in the repository root. Put these lines in it and replace each placeholder on your own computer:
+
+```dotenv
+API_KEY=paste-your-authorized-Purdue-GenAI-key-here
+MODEL=qwen3-coder:latest
+SEC_USER_AGENT=Your Name your.email@example.edu
+```
+
+Do not send `.env` to anyone or commit it. The repository `.gitignore` excludes `.env`. Never put a real key in a README, report, issue, pull request, or screenshot. You can check that Git ignores it with:
+
+```bash
+git check-ignore .env
+```
+
+The SEC User-Agent must identify the person or project and give a working contact email. Use your own details.
+
+## Start the local page
+
+From the repository root, with the virtual environment active, run:
+
+```bash
+python -m streamlit run desk_ui.py
+```
+
+Open the local URL printed by Streamlit. It is usually `http://localhost:8501`. Enter one ticker. You can also enter comma-separated peer tickers. Press **Run agent team**. The page shows progress and displays the verified report when the run finishes.
+
+The command-line pipeline is also available:
+
+```bash
+python desk_pipeline.py TICKER --peers PEER1,PEER2
+```
+
+The command-line run does not replace a required page run. Use the page when the course asks for the page.
+
+## Find a report
+
+Each run writes a new, time-stamped folder under `data/`. The page shows the saved verified report path when the run succeeds. The final report is named `desk_final_report.md`. Run folders also contain source filings, facts, worksheet output, verifier marks, and hook marks.
+
+Do not edit saved filing texts, facts, verifier marks, or hook marks to force a pass. Keep API keys and licensed exports out of Git. The `data/` folders may contain generated run evidence; review each file before you add it to a public commit.
+
+## Optional LSEG close data
+
+The main desk requirements and `requirements-lseg.txt` use conflicting `httpx` constraints. Do not install both requirement files into the same environment. Use a separate environment for the LSEG desktop reader. If you use an approved LSEG export instead, set `LSEG_CLOSES_FILE` in `.env` to a CSV path outside this repository. Keep the export outside Git.
+
+## Ready check record
+
+Use `Checkpoint3_Submission/Ready_Check_Record.md` to record the fresh-clone run. The runner must be a teammate who did not write this README. They must run the desk from a fresh clone on their own computer, choose a company, and record the actual command, date and time, whether they needed help, and the report path. Do not fill the record before that run happens.

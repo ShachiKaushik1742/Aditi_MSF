@@ -218,3 +218,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local licensed market data and generated screen evidence
+config/spinoff_evidence.json
+Checkpoint3_Submission/VSNT_Factor_Evidence.md
+Checkpoint3_Submission/Ready_Check_Record_Prior_Attempts.md
+screens/latest/
