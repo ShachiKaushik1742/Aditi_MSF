@@ -55,13 +55,13 @@ python -m streamlit run desk_ui.py
 
 The team confirmed that `config/spinoff_factors.md`, `config/valuation_worksheet_inputs.md`, and `roles/investor_persona.md` were written by hand. The code uses the factor values in `config/spinoff_factors.json`, which must match the hand-written Markdown file.
 
-The seeker ran from 2025-11-22 through 2026-11-22. It found 56 Form 10 filings. It ranked 0 candidates because all 4 factor inputs were unavailable. The screen is saved at `screens/latest/20261122_152259/screen.md`.
+An earlier status note says the seeker ran from 2025-11-22 through 2026-11-22, found 56 Form 10 filings, and ranked 0 candidates because all 4 factor inputs were unavailable. The referenced `screens/latest/20261122_152259/screen.md` and registry are not tracked in the current branch, base branch, or PR #2, so the candidate list cannot be inspected from this repository. See `Checkpoint3_Submission/Seeker_Factor_Evidence_Status.md`.
 
 The worksheet and deterministic check ran on the partner's GOOGL and MSFT picks. Both worksheet checks passed. The model reports failed the report evidence hook. See `Checkpoint3_Submission/Lab09_GOOGL_MSFT_Comparison.md`.
 
 The team has now reconciled the persona, valuation specification, policy, and worksheet on the course owner-cash-flow formula, 3-case DCF rates, Margin of Safety, and a $10,000,000 client portfolio. The valuation engine's Sell/Avoid precedence is corrected. All 25 tests pass. Updated GOOGL and MSFT worksheet calculations pass their source/arithmetic hooks and show Sell / Avoid with $0.00 allocation. The raw GOOGL and MSFT model reports failed their evidence hooks and remain preserved. Separate corrected reports in the November 22 run folders each have 21/21 model-verifier marks correct, 21/21 offline evidence-hook passes, and a passing worksheet hook. The raw output remains available for comparison.
 
-Still open: your own exchange-price check; the two hand-found EDGAR examples; the required reading response lines; reading the skills and hooks pages; the remaining pre-Session-7 choices and cutoff record; the partner's two manual filing checks; partner confirmation of GOOGL vs GOOG; a partner run through the page; and a future live report within 24 hours of filing.
+Still open: your own exchange-price check; the two hand-found EDGAR examples; the required reading response lines; reading the skills and hooks pages; the remaining pre-Session-7 choices and cutoff record; the partner's two manual filing checks; and a future live report within 24 hours of filing. `GOOGL` is confirmed, and the successful technical page run is recorded in `Checkpoint3_Submission/Mrunalini_GOOGL_Page_Run.md`.
 
 
-The partner hand checks, partner page run, Aditi's own price check, and future live report are not completed by the corrected practice reports. See `Checkpoint3_Submission/Week4_Week5_Readiness_Audit.md` and `Checkpoint3_Submission/Lab09_GOOGL_MSFT_Comparison.md` for run paths and marks.
+The partner hand checks, Aditi's own price check, and future live report are not completed by the corrected practice reports or the later technical page run. See `Checkpoint3_Submission/Week4_Week5_Readiness_Audit.md` and `Checkpoint3_Submission/Lab09_GOOGL_MSFT_Comparison.md` for run paths and marks.
