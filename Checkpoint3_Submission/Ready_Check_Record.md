@@ -33,3 +33,30 @@ above. I did not change filings, facts, verifier marks, or hook marks to make
 the run pass.
 
 Runner initials: SK  Date: 2026-11-29
+
+## Subsequent fresh-clone attempt — AAPL (2026-11-29)
+
+This entry records the new clone and page run after the source-handling fix was
+merged. The earlier NVDA, AAPL, and MSFT attempts above remain unchanged.
+
+| Field | Record |
+|---|---|
+| Runner | Shachi Kaushik |
+| Did the runner write the README? | No; this is the runner confirmation already recorded above. |
+| Fresh clone | `https://github.com/anahane-24/Aditi_MSF.git`, `main` at `18a7956df223e1bbfa21d7ea81c3c7a73aa585af` (“Fix source-backed desk matching and hook counts”). Clone created 2026-11-29 15:56:13 EST at `/Users/shachi/Documents/FIN67110/Aditi_MSF_ready_check_checkpoint3_20261129`. |
+| Python and package setup | Default `python` was Python 3.14.7. The README install command `python -m venv .venv && source .venv/bin/activate && python -m pip install --upgrade pip && python -m pip install -r requirements.txt` did not complete: the first PyPI access failed with `NameResolutionError` for `pypi.org`; on retry, pip reported `No matching distribution found for crewai<1.16,>=1.15` because the available CrewAI releases require Python `<3.14`. Setup then succeeded with `python3.13 -m venv .venv313 && source .venv313/bin/activate && python -m pip install --upgrade pip && python -m pip install -r requirements.txt` (Python 3.13.18). |
+| Help needed? | **Yes.** The assistant created the blank, ignored `.env` template, advised using Python 3.13 after the Python 3.14 dependency failure, started the page, and suggested AAPL. Shachi entered AAPL and started the run from the page. This was not an unaided README check. |
+| Page launch | `source .venv313/bin/activate && python -m streamlit run desk_ui.py`. The first launch attempt returned `PermissionError: [Errno 1] Operation not permitted` while binding the local socket. Retrying the same README command with local-port permission started the page at `http://localhost:8503`. |
+| Company and ticker | Apple Inc. (`AAPL`), suggested by the assistant and entered by Shachi in the page; no peers. |
+| Run time and timezone | `2026-11-29 16:05:23 EST` (`run_metadata.json`: `2026-11-29T16:05:23-05:00`). |
+| Command used to run the desk | Started from the page using **Run agent team** for `AAPL`; the README page-launch command above was used. |
+| Node order and result | `Steps (1–7)` completed and saved the filing/facts bundle; `Research Analyst` started and failed on its model call. No later agent node ran. The exact service error was `OpenAI API call failed: Error code: 400 - {'detail': 'Model not found'}`; the flow ended with `openai.BadRequestError: Error code: 400 - {'detail': 'Model not found'}`. |
+| Run result | **Failed; not verified.** The run folder is `data/Apple_Inc._20261129_160519_892173_EST/`. It contains saved filings, `facts.json`, `worksheet_calculations.json`, and `worksheet_output.md`. It contains no `desk_final_report.md` or `verified_report.md`. |
+| Evidence hook | **Not run.** No final evidence-hook marks file was created for this attempt. |
+| Worksheet hook | **Not run.** Worksheet output was created by the data steps, but no worksheet-hook marks file was created. |
+| Verifier | **Not run.** The flow failed before the Verifier node; no verification marks file was created. |
+| Exact run error | `OpenAI API call failed: Error code: 400 - {'detail': 'Model not found'}`. The API returned this error twice during the Research Analyst call; the flow stopped with `BadRequestError` and pipeline exit code 1. |
+
+The run folder and its source evidence were preserved. This attempt does not
+complete the ready check: the run failed before a report or hook results were
+produced, and setup/run assistance was needed.
