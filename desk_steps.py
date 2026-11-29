@@ -184,7 +184,8 @@ TAG_CANDIDATES = {
     "long_term_debt": ["LongTermDebtNoncurrent", "LongTermDebt"],
     "current_debt": ["LongTermDebtCurrent"],
     "cash_from_operations": ["NetCashProvidedByUsedInOperatingActivities"],
-    "capex": ["PaymentsToAcquirePropertyPlantAndEquipment"],
+    # Filers use more than one standard concept for productive-asset spending.
+    "capex": ["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets"],
     "depreciation": ["Depreciation"],
     "diluted_shares": ["WeightedAverageNumberOfDilutedSharesOutstanding"],
 }

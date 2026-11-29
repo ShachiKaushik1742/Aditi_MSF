@@ -22,6 +22,26 @@ class SourceReportTests(unittest.TestCase):
         fact = {"val": 1_996_000_000, "unit": "USD"}
         self.assertEqual(source_report.find_fact_line(lines, "current_debt", fact), 2)
 
+    def test_depreciation_matches_rounded_billions_in_saved_filing_text(self) -> None:
+        cases = [
+            ("Depreciation expense on property, plant and equipment was $ 8.7 billion, $ 8.0 billion and $ 8.2 billion during 2026, 2025 and 2024, respectively.", 8_700_000_000),
+            ("During fiscal years 2026, 2025, and 2024, depreciation expense was $ 34.3 billion, $ 22.0 billion, and $ 15.2 billion, respectively.", 34_300_000_000),
+        ]
+        for line, value in cases:
+            with self.subTest(value=value):
+                fact = {"val": value, "unit": "USD"}
+                self.assertEqual(source_report.find_fact_line([line], "depreciation", fact), 1)
+
+    def test_capex_fact_matches_nvidia_filing_label(self) -> None:
+        line = "Purchases related to property and equipment and intangible assets | ( 6,042 ) |"
+        fact = {"val": -6_042_000_000, "unit": "USD"}
+        self.assertEqual(source_report.find_fact_line([line], "capex", fact), 1)
+
+    def test_source_fact_claim_includes_saved_filing_line(self) -> None:
+        fact = {"val": 8_700_000_000, "unit": "USD", "tag": "Depreciation", "end": "2026-09-26"}
+        claim = source_report._fact_claim("depreciation", "Depreciation", fact, "10-K.txt", 949, "0001")
+        self.assertIn("10-K.txt, line 949", claim)
+
     def test_direct_fact_insight_does_not_need_ratio_arithmetic(self) -> None:
         claim = "Revenue: $402,836 million; tag `Revenues`."
         insight = claim.replace("Revenue:", "Insight: Revenue was")
@@ -42,7 +62,7 @@ class SourceReportTests(unittest.TestCase):
         self.assertNotIn("112,390", claim)
         self.assertEqual(claim.count("period end"), 1)
         self.assertIn("Form 10-K accession 0001", claim)
-        self.assertNotIn("line 650", claim)
+        self.assertIn("10-K.txt, line 650", claim)
 
 
 if __name__ == "__main__":

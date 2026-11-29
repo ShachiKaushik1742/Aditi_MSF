@@ -89,14 +89,8 @@ def make_joined_report(run_dir: Path, worksheet_text: str) -> Path:
 def run_final_checks(run_dir: Path, report_path: Path) -> dict[str, Any]:
     final_hook = evidence_hook.check_report(report_path, run_dir)
     final_worksheet = evidence_hook.check_worksheet(run_dir)
-    final_hook["worksheet"] = final_worksheet
-    if final_worksheet["mark"] == "refused":
-        final_hook["refused"] += 1
     final_verifier = evidence_hook.check_verifier_marks(run_dir)
-    final_hook["verifier_marks"] = final_verifier
-    if final_verifier["mark"] == "refused":
-        final_hook["refused"] += 1
-    return final_hook
+    return evidence_hook.attach_quality_gates(final_hook, final_worksheet, final_verifier)
 
 
 def run_replay(run_dir: Path) -> int:
@@ -109,16 +103,16 @@ def run_replay(run_dir: Path) -> int:
     print("PART: Offline replay (no SEC, LSEG, or model calls)", flush=True)
     result = evidence_hook.check_report(report, run_dir)
     worksheet_result = evidence_hook.check_worksheet(run_dir)
-    result["worksheet"] = worksheet_result
-    result["refused"] += int(worksheet_result["mark"] == "refused")
     verifier_result = evidence_hook.check_verifier_marks(run_dir)
-    result["verifier_marks"] = verifier_result
-    result["refused"] += int(verifier_result["mark"] == "refused")
+    result = evidence_hook.attach_quality_gates(result, worksheet_result, verifier_result)
     (run_dir / "replay_hook_marks.json").write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"Replay hook: {result['passed']} passed; {result['refused']} refused")
+    print(
+        f"Replay hook claims: {result['passed']} passed; {result['refused']} refused; "
+        f"overall {result['overall_status']}"
+    )
     print(f"Saved replay marks: {run_dir / 'replay_hook_marks.json'}")
     print(f"Saved final report: {report}")
-    return 1 if result["refused"] else 0
+    return 1 if result["overall_status"] == "refused" else 0
 
 
 def run_pipeline(ticker: str, peers: list[str], filed: str | None, screen_start: str | None) -> int:
@@ -156,11 +150,14 @@ def run_pipeline(ticker: str, peers: list[str], filed: str | None, screen_start:
     hook_start = time.perf_counter()
     team_hook = evidence_hook.check_report(run_dir / "verified_report.md", run_dir)
     verifier_hook = evidence_hook.check_verifier_marks(run_dir)
-    team_hook["verifier_marks"] = verifier_hook
-    team_hook["refused"] += int(verifier_hook["mark"] == "refused")
+    team_hook = evidence_hook.attach_quality_gates(team_hook, verifier_result=verifier_hook)
     (run_dir / "team_hook_marks.json").write_text(json.dumps(team_hook, indent=2, ensure_ascii=False), encoding="utf-8")
     timing["team_hook_seconds"] = time.perf_counter() - hook_start
-    print(f"Evidence hook: {team_hook['passed']} passed; {team_hook['refused']} refused", flush=True)
+    print(
+        f"Evidence hook claims: {team_hook['passed']} passed; {team_hook['refused']} refused; "
+        f"overall {team_hook['overall_status']}",
+        flush=True,
+    )
     print("PART: Worksheet from saved run", flush=True)
     worksheet_start = time.perf_counter()
     worksheet_text, worksheet_result = worksheet.build_worksheet(run_dir, worksheet.DEFAULT_POLICY)
@@ -208,8 +205,12 @@ def run_pipeline(ticker: str, peers: list[str], filed: str | None, screen_start:
         )
     timing["total_seconds"] = time.perf_counter() - started
     (run_dir / "part_timings.json").write_text(json.dumps(timing, indent=2), encoding="utf-8")
-    print(f"Final evidence hook: {final_hook['passed']} passed; {final_hook['refused']} refused", flush=True)
-    if final_hook["refused"]:
+    print(
+        f"Final evidence hook claims: {final_hook['passed']} passed; {final_hook['refused']} refused; "
+        f"overall {final_hook['overall_status']}",
+        flush=True,
+    )
+    if final_hook["overall_status"] == "refused":
         raise RuntimeError(f"Final evidence hook refused the joined report. See {run_dir / 'final_hook_marks.json'}")
     print(f"TIME: Full desk {timing['total_seconds']:.2f} seconds", flush=True)
     print(f"Saved verified report: {final_report}", flush=True)
