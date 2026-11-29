@@ -60,3 +60,25 @@ merged. The earlier NVDA, AAPL, and MSFT attempts above remain unchanged.
 The run folder and its source evidence were preserved. This attempt does not
 complete the ready check: the run failed before a report or hook results were
 produced, and setup/run assistance was needed.
+
+## Reported follow-up page attempt — AAPL (details pending)
+
+Shachi later reported another AAPL page attempt. This entry records only the
+details in her message. It does not replace the earlier attempts or their
+evidence. The run folder and saved marks were not available when this entry
+was prepared, so the result below is not an independent audit of those files.
+
+| Field | Record |
+|---|---|
+| Runner and ticker | Shachi reported an AAPL page retry. |
+| Run date and time, clone commit, and run-folder path | Not provided in the message; Shachi must add these from the saved run record. |
+| Fresh clone and help needed | Not confirmed for this attempt. Do not count it as an independent README ready check until Shachi confirms both from her run evidence. |
+| Verifier result | Shachi reported that claim `C012` (diluted shares) was marked wrong. The report stated `14,720 million shares`; saved facts state `14,720,306,000 shares`. |
+| Worksheet hook | Passed, as reported by Shachi. |
+| Final evidence hook | Refused 1 of 14 claims, as reported by Shachi. The saved hook file was not available for review. |
+| Team hook | Shachi's message reports 17 refusals. The claim marks and reasons still need review from the saved team-hook file. |
+| Overall result | **Failed; not verified.** Keep the report and marks unchanged. This attempt does not pass the ready check. |
+
+Shachi must add the exact run time, report path, clone commit, command, node order,
+help status, and saved Verifier and hook results from the run folder. Do not
+edit the report, facts, filings, or marks to make the run pass.
