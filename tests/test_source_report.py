@@ -1,6 +1,7 @@
 import unittest
 from pathlib import Path
 
+import agent_team
 import source_report
 
 
@@ -33,6 +34,17 @@ class SourceReportTests(unittest.TestCase):
         )
         self.assertIn("14,720,306,000 shares", claim)
         self.assertNotIn("14,720 million shares", claim)
+
+    def test_diluted_shares_correction_keeps_exact_value(self) -> None:
+        fact = {
+            "val": 14_720_306_000,
+            "unit": "shares",
+            "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+            "file": "facts.json",
+            "end": "2026-09-26",
+        }
+        correction = agent_team.fact_correction(fact, [])
+        self.assertIn("14,720,306,000 shares", correction)
 
     def test_current_debt_line_can_use_value_when_label_is_separate(self) -> None:
         lines = ["Current portion of long-term debt", "| ( 999 ) | ( 1,996 ) |"]

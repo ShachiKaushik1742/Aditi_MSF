@@ -1076,6 +1076,8 @@ def fact_correction(fact: dict[str, Any], sources: list[dict[str, Any]]) -> str:
     value = fact.get("val")
     if fact.get("unit") == "USD/shares" and isinstance(value, (int, float)):
         shown_value = f"${value:.2f} per share"
+    elif fact.get("unit") == "shares" and isinstance(value, (int, float)):
+        shown_value = f"{value:,.0f} shares"
     else:
         shown_value = str(value)
     parts = [
