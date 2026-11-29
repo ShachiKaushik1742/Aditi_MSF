@@ -55,7 +55,7 @@ python -m streamlit run desk_ui.py
 
 The team confirmed that `config/spinoff_factors.md`, `config/valuation_worksheet_inputs.md`, and `roles/investor_persona.md` were written by hand. The code uses the factor values in `config/spinoff_factors.json`, which must match the hand-written Markdown file.
 
-The seeker ran from 2025-11-22 through 2026-11-22. It found 56 Form 10 filings. It ranked 0 candidates because all 4 factor inputs were unavailable. The screen is saved at `screens/latest/20261122_152259/screen.md`.
+An earlier status note says the seeker ran from 2025-11-22 through 2026-11-22, found 56 Form 10 filings, and ranked 0 candidates because all 4 factor inputs were unavailable. The referenced `screens/latest/20261122_152259/screen.md` and registry are not tracked in the current branch, base branch, or PR #2, so the candidate list cannot be inspected from this repository. See `Checkpoint3_Submission/Seeker_Factor_Evidence_Status.md`.
 
 The worksheet and deterministic check ran on the partner's GOOGL and MSFT picks. Both worksheet checks passed. The model reports failed the report evidence hook. See `Checkpoint3_Submission/Lab09_GOOGL_MSFT_Comparison.md`.
 

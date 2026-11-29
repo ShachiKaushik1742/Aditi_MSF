@@ -92,12 +92,10 @@ Use this table in your copy of the report:
 ```markdown
 ## Partner hand check
 
-Partner: [your name]  Date: [YYYY-MM-DD]
-
-| Claim | Filing and accession | Exact line | Partner mark | Corrected value if wrong |
-|---|---|---:|---|---|
-| [claim 1] | [filing, accession] | [line] | [correct / wrong] | [value or blank] |
-| [claim 2] | [filing, accession] | [line] | [correct / wrong] | [value or blank] |
+| # | Report location and exact claim checked | Filing form | Accession number | SEC filing link | Exact filing line(s) checked | Partner mark (`correct` / `wrong`) | Corrected value and period if wrong | Partner initials | Date |
+|---:|---|---|---|---|---|---|---|---|---|
+| 1 |  |  |  |  |  |  |  |  |  |
+| 2 |  |  |  |  |  |  |  |  |  |
 ```
 
 ## Orca prompt 2: create a review copy only

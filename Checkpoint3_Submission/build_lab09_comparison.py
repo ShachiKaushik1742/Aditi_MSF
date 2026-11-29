@@ -137,12 +137,12 @@ def build_section(ticker: str, display_name: str, prefix: str) -> list[str]:
         "",
         "### Partner hand-check record — pending",
         "",
-        "The partner must choose at least 2 claims, open the cited SEC filing, and enter their own marks and line references. Do not copy the AI hook result into this section.",
+        "The partner must personally choose 2 claims and open each cited SEC filing. Enter only the partner's own evidence and marks. Do not copy an AI verifier or hook mark. Leave every field blank until the partner completes the check.",
         "",
-        "| Claim checked by partner | Filing and exact line checked | Partner mark (correct / wrong) | Partner initials and date |",
-        "|---|---|---|---|",
-        "| ____________________ | ____________________ | ____________________ | ____________________ |",
-        "| ____________________ | ____________________ | ____________________ | ____________________ |",
+        "| # | Report location and exact claim checked | Filing form | Accession number | SEC filing link | Exact filing line(s) checked | Partner mark (`correct` / `wrong`) | Partner initials | Date |",
+        "|---:|---|---|---|---|---|---|---|---|",
+        "| 1 |  |  |  |  |  |  |  |  |",
+        "| 2 |  |  |  |  |  |  |  |  |",
         "",
     ])
     return lines

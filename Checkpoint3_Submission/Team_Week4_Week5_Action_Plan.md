@@ -18,7 +18,7 @@ Use this file with `Partner_Run_and_Review_Instructions.md`. Some older status d
 - The November 22 GOOGL and MSFT practice runs and their corrected reports are in the repository. Each corrected report has 21/21 model-verifier marks correct, 21 evidence-hook checks passed, and a passing worksheet hook. The raw model outputs and their refusals remain saved. These are practice runs; they do not meet the 24-hour live-report rule.
 - The team's valuation rules and investor persona agree on the course owner-cash-flow formula, the three DCF cases, the Margin of Safety rule, and the $10,000,000 portfolio.
 - `config/spinoff_factors.md` is the team-written factor list. `config/spinoff_factors.json` has the same window, four factors, directions, thresholds, weights, and source chapters.
-- The seeker found 56 Form 10 filings in its saved run. It ranked 0 because four factor values were unavailable: post-distribution selling pressure, relative capitalization size, debt to equity, and insider ownership. The screen must keep candidates unranked when evidence is missing.
+- An earlier status note says the seeker found 56 Form 10 filings and ranked 0 because four factor values were unavailable: post-distribution selling pressure, relative capitalization size, debt to equity, and insider ownership. The referenced screen and registry are not tracked in the current branch, base branch, or PR #2. Treat the 56-candidate statement as unverified until the artifacts are supplied. The screen must keep candidates unranked when evidence is missing. See `Seeker_Factor_Evidence_Status.md`.
 - The team's project focus is the filing evidence hook and its audit trail.
 - The team has a draft Checkpoint 3 page. Aditi will make the Brightspace submission herself. Do not upload it for her.
 
@@ -72,7 +72,7 @@ Use filings or an approved data source. Save a source beside every input and pri
 
 - Aditi: record the agent skills and hooks pages she read. Include the local skill path, required first file, how the agent lists a skill, and how a hook can stop an action.
 - Aditi: ask the chosen model its cutoff question in a fresh chat with tools off. Record the answer and a provider documentation link. If no cutoff is disclosed, write `not disclosed` and record the documentation page checked.
-- Team: choose one upcoming eligible earnings release, a primary runner, and a backup runner. Record the company, ticker, expected release date (or `date not announced`), filing page to watch, names, and decision date.
+- Team: choose one upcoming eligible earnings release, a primary runner, and a backup runner. Record the company, ticker, expected release date (or `date not announced`), filing page to watch, names, and decision date in `Live_Release_Decision_Status.md`.
 - Team: the filing evidence hook is the selected project focus. Record any further scope or ownership decision if the team changed it.
 
 ### F. Record the next live report
