@@ -1,0 +1,758 @@
+{
+  "report": "/private/tmp/aditi_msf_run/data/Alphabet_Inc._20261129_105649_955300_EST/verified_report.md",
+  "run_dir": "/private/tmp/aditi_msf_run/data/Alphabet_Inc._20261129_105649_955300_EST",
+  "claim_count": 33,
+  "passed": 4,
+  "refused": 30,
+  "marks": [
+    {
+      "id": "C001",
+      "mark": "refused",
+      "claim": "Insight: Alphabet’s reliance on custom AI‑optimized hardware (TPUs) and a multi‑year power‑purchase agreement creates a strategic dependency on semiconductor supply chains and long‑term energy pricing, amplifying exposure to both supply‑side disruptions and regulatory scrutiny【10‑K_2026-02-05.txt, line 00182, accession 0001652044-26-000018】【10‑K_2026-02-05.txt, line 00558, accession 0001652044-26-000018】",
+      "sources": [
+        {
+          "filename": "K_2026-02-05.txt",
+          "lines": [
+            182
+          ],
+          "valid": false,
+          "excerpts": []
+        },
+        {
+          "filename": "K_2026-02-05.txt",
+          "lines": [
+            558
+          ],
+          "valid": false,
+          "excerpts": []
+        }
+      ],
+      "facts": [],
+      "checks": [
+        "The cited line is not present in K_2026-02-05.txt.",
+        "The cited line is not present in K_2026-02-05.txt.",
+        "Cited line is missing or outside K_2026-02-05.txt.",
+        "Cited line is missing or outside K_2026-02-05.txt."
+      ]
+    },
+    {
+      "id": "C002",
+      "mark": "passed",
+      "claim": "| Total revenue | $402,836,000,000 | $350,018,000,000 | **Revenues** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 689 |",
+      "sources": [
+        {
+          "filename": "10-K_2026-02-05.txt",
+          "lines": [
+            689
+          ],
+          "valid": true,
+          "excerpts": [
+            {
+              "line": 689,
+              "text": "Total revenues | $ | 350,018 | $ | 402,836 |"
+            }
+          ]
+        }
+      ],
+      "facts": [],
+      "checks": [
+        "The cited line number exists in 10-K_2026-02-05.txt."
+      ]
+    },
+    {
+      "id": "C003",
+      "mark": "refused",
+      "claim": "| Operating income | $129,039,000,000 | $112,390,000,000 | **OperatingIncomeLoss** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 650 |",
+      "sources": [
+        {
+          "filename": "10-K_2026-02-05.txt",
+          "lines": [
+            650
+          ],
+          "valid": true,
+          "excerpts": [
+            {
+              "line": 650,
+              "text": "Operating income | $ | 112,390 | $ | 129,039 | $ | 16,649 | 15 | % |"
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "file": "facts.json",
+          "concept": "operating_income",
+          "tag": "OperatingIncomeLoss",
+          "unit": "USD",
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "val": 129039000000,
+          "accn": "0001652044-26-000018",
+          "fy": 2025,
+          "fp": "FY",
+          "form": "10-K",
+          "filed": "2026-02-05",
+          "frame": "CY2025",
+          "prior_val": 112390000000
+        }
+      ],
+      "checks": [
+        "The cited line number exists in 10-K_2026-02-05.txt.",
+        "No period is stated for tag OperatingIncomeLoss."
+      ]
+    },
+    {
+      "id": "C004",
+      "mark": "refused",
+      "claim": "| Net income | $132,170,000,000 | $100,118,000,000 | **NetIncomeLoss** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 653 |",
+      "sources": [
+        {
+          "filename": "10-K_2026-02-05.txt",
+          "lines": [
+            653
+          ],
+          "valid": true,
+          "excerpts": [
+            {
+              "line": 653,
+              "text": "Net income | $ | 100,118 | $ | 132,170 | $ | 32,052 | 32 | % |"
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "file": "facts.json",
+          "concept": "net_income",
+          "tag": "NetIncomeLoss",
+          "unit": "USD",
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "val": 132170000000,
+          "accn": "0001652044-26-000018",
+          "fy": 2025,
+          "fp": "FY",
+          "form": "10-K",
+          "filed": "2026-02-05",
+          "prior_val": 100118000000
+        }
+      ],
+      "checks": [
+        "The cited line number exists in 10-K_2026-02-05.txt.",
+        "No period is stated for tag NetIncomeLoss."
+      ]
+    },
+    {
+      "id": "C005",
+      "mark": "refused",
+      "claim": "| Diluted EPS | $10.81 | $8.04 | **EarningsPerShareDiluted** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 2122 |",
+      "sources": [
+        {
+          "filename": "10-K_2026-02-05.txt",
+          "lines": [
+            2122
+          ],
+          "valid": true,
+          "excerpts": [
+            {
+              "line": 2122,
+              "text": "Diluted net income per share | $ | 10.82 | $ | 10.81 | $ | 10.80 | $ | 10.81 |"
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "file": "facts.json",
+          "concept": "diluted_eps",
+          "tag": "EarningsPerShareDiluted",
+          "unit": "USD/shares",
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "val": 10.81,
+          "accn": "0001652044-26-000018",
+          "fy": 2025,
+          "fp": "FY",
+          "form": "10-K",
+          "filed": "2026-02-05",
+          "frame": "CY2025",
+          "prior_val": 8.04
+        }
+      ],
+      "checks": [
+        "The cited line number exists in 10-K_2026-02-05.txt.",
+        "No period is stated for tag EarningsPerShareDiluted."
+      ]
+    },
+    {
+      "id": "C006",
+      "mark": "refused",
+      "claim": "| Stockholders’ equity | $415,265,000,000 | $325,084,000,000 | **StockholdersEquity** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 1150* |",
+      "sources": [
+        {
+          "filename": "10-K_2026-02-05.txt",
+          "lines": [
+            1150
+          ],
+          "valid": true,
+          "excerpts": [
+            {
+              "line": 1150,
+              "text": "Stock issued | 130 | 0 | 0 | 0 | 0 |"
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "file": "facts.json",
+          "concept": "equity",
+          "tag": "StockholdersEquity",
+          "unit": "USD",
+          "end": "2025-12-31",
+          "val": 415265000000,
+          "accn": "0001652044-26-000018",
+          "fy": 2025,
+          "fp": "FY",
+          "form": "10-K",
+          "filed": "2026-02-05",
+          "prior_val": 325084000000
+        }
+      ],
+      "checks": [
+        "The cited line number exists in 10-K_2026-02-05.txt.",
+        "No period is stated for tag StockholdersEquity."
+      ]
+    },
+    {
+      "id": "C007",
+      "mark": "refused",
+      "claim": "| Current debt (short‑term portion of long‑term debt) | $1,996,000,000 | $999,000,000 | **LongTermDebtCurrent** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 1838 |",
+      "sources": [
+        {
+          "filename": "unresolved",
+          "lines": [
+            1838
+          ],
+          "valid": false,
+          "excerpts": []
+        }
+      ],
+      "facts": [
+        {
+          "file": "facts.json",
+          "concept": "current_debt",
+          "tag": "LongTermDebtCurrent",
+          "unit": "USD",
+          "end": "2025-12-31",
+          "val": 1996000000,
+          "accn": "0001652044-26-000018",
+          "fy": 2025,
+          "fp": "FY",
+          "form": "10-K",
+          "filed": "2026-02-05",
+          "prior_val": 999000000
+        }
+      ],
+      "checks": [
+        "The cited line is not present in unresolved.",
+        "No period is stated for tag LongTermDebtCurrent.",
+        "Cited line is missing or outside unresolved."
+      ]
+    },
+    {
+      "id": "C008",
+      "mark": "refused",
+      "claim": "| Non‑current debt | $46,547,000,000 | $10,883,000,000 | **LongTermDebtNoncurrent** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 1399 |",
+      "sources": [
+        {
+          "filename": "unresolved",
+          "lines": [
+            1399
+          ],
+          "valid": false,
+          "excerpts": []
+        }
+      ],
+      "facts": [
+        {
+          "file": "facts.json",
+          "concept": "long_term_debt",
+          "tag": "LongTermDebtNoncurrent",
+          "unit": "USD",
+          "end": "2025-12-31",
+          "val": 46547000000,
+          "accn": "0001652044-26-000018",
+          "fy": 2025,
+          "fp": "FY",
+          "form": "10-K",
+          "filed": "2026-02-05",
+          "prior_val": 10883000000
+        }
+      ],
+      "checks": [
+        "The cited line is not present in unresolved.",
+        "No period is stated for tag LongTermDebtNoncurrent.",
+        "Cited line is missing or outside unresolved."
+      ]
+    },
+    {
+      "id": "C009",
+      "mark": "refused",
+      "claim": "| Operating cash flow (net cash from operating activities) | $164,713,000,000 | $125,299,000,000 | **NetCashProvidedByUsedInOperatingActivities** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 826 |",
+      "sources": [
+        {
+          "filename": "unresolved",
+          "lines": [
+            826
+          ],
+          "valid": false,
+          "excerpts": []
+        }
+      ],
+      "facts": [
+        {
+          "file": "facts.json",
+          "concept": "cash_from_operations",
+          "tag": "NetCashProvidedByUsedInOperatingActivities",
+          "unit": "USD",
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "val": 164713000000,
+          "accn": "0001652044-26-000018",
+          "fy": 2025,
+          "fp": "FY",
+          "form": "10-K",
+          "filed": "2026-02-05",
+          "frame": "CY2025",
+          "prior_val": 125299000000
+        }
+      ],
+      "checks": [
+        "The cited line is not present in unresolved.",
+        "No period is stated for tag NetCashProvidedByUsedInOperatingActivities.",
+        "Cited line is missing or outside unresolved."
+      ]
+    },
+    {
+      "id": "C010",
+      "mark": "refused",
+      "claim": "| Capital expenditures (Capex) | $91,447,000,000 | $52,535,000,000 | **PaymentsToAcquirePropertyPlantAndEquipment** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 1387 |",
+      "sources": [
+        {
+          "filename": "unresolved",
+          "lines": [
+            1387
+          ],
+          "valid": false,
+          "excerpts": []
+        }
+      ],
+      "facts": [
+        {
+          "file": "facts.json",
+          "concept": "capex",
+          "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+          "unit": "USD",
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "val": 91447000000,
+          "accn": "0001652044-26-000018",
+          "fy": 2025,
+          "fp": "FY",
+          "form": "10-K",
+          "filed": "2026-02-05",
+          "frame": "CY2025",
+          "prior_val": 52535000000
+        }
+      ],
+      "checks": [
+        "The cited line is not present in unresolved.",
+        "No period is stated for tag PaymentsToAcquirePropertyPlantAndEquipment.",
+        "Cited line is missing or outside unresolved."
+      ]
+    },
+    {
+      "id": "C011",
+      "mark": "refused",
+      "claim": "- **Revenue growth** = `(latest revenue − prior revenue) / prior revenue`  \n  = `(402,836,000,000 − 350,018,000,000) / 350,018,000,000` = **15.0901 %**",
+      "sources": [],
+      "facts": [],
+      "checks": [
+        "No saved filing line or XBRL fact supports this claim.",
+        "No filing line or XBRL tag was found in this claim block.",
+        "Ratio definition states its inputs and arithmetic."
+      ]
+    },
+    {
+      "id": "C012",
+      "mark": "refused",
+      "claim": "- **Operating margin** = `operating income / total revenue`  \n  = `129,039,000,000 / 402,836,000,000` = **32.0326 %**",
+      "sources": [],
+      "facts": [],
+      "checks": [
+        "No saved filing line or XBRL fact supports this claim.",
+        "No filing line or XBRL tag was found in this claim block.",
+        "Code recalculated 32.0326%; report prints 32.0326%.",
+        "Ratio definition states its inputs and arithmetic."
+      ]
+    },
+    {
+      "id": "C013",
+      "mark": "refused",
+      "claim": "- **Return on average equity** = `net income / ((ending equity + beginning equity) / 2)`  \n  = `132,170,000,000 / ((415,265,000,000 + 325,084,000,000) / 2)` = **35.7048 %**",
+      "sources": [],
+      "facts": [],
+      "checks": [
+        "No saved filing line or XBRL fact supports this claim.",
+        "No filing line or XBRL tag was found in this claim block.",
+        "Code recalculated 35.7048%; report prints 35.7048%.",
+        "Ratio definition states its inputs and arithmetic."
+      ]
+    },
+    {
+      "id": "C014",
+      "mark": "refused",
+      "claim": "- **Debt‑to‑equity** = `(current debt + non‑current debt) / stockholders’ equity`  \n  = `(1,996,000,000 + 46,547,000,000) / 415,265,000,000` = **11.6896 %**",
+      "sources": [],
+      "facts": [],
+      "checks": [
+        "No saved filing line or XBRL fact supports this claim.",
+        "No filing line or XBRL tag was found in this claim block.",
+        "Code recalculated 11.6896%; report prints 11.6896%."
+      ]
+    },
+    {
+      "id": "C015",
+      "mark": "refused",
+      "claim": "- **Free cash flow** = `cash from operations − capex`  \n  = `164,713,000,000 − 91,447,000,000` = **$73,266,000,000**",
+      "sources": [],
+      "facts": [],
+      "checks": [
+        "No saved filing line or XBRL fact supports this claim.",
+        "No filing line or XBRL tag was found in this claim block.",
+        "Ratio definition is missing: property and equipment."
+      ]
+    },
+    {
+      "id": "C016",
+      "mark": "passed",
+      "claim": "| Total revenues (GAAP) | $127,577 million | **+25 %** vs. Q3 2025 | 8‑K Ex99.1, lines 27‑28 |",
+      "sources": [
+        {
+          "filename": "10-K_2026-02-05.txt",
+          "lines": [
+            27
+          ],
+          "valid": true,
+          "excerpts": [
+            {
+              "line": 27,
+              "text": "Title of each class | Trading Symbol(s) | Name of each exchange on which registered |"
+            }
+          ]
+        }
+      ],
+      "facts": [],
+      "checks": [
+        "The cited line number exists in 10-K_2026-02-05.txt."
+      ]
+    },
+    {
+      "id": "C017",
+      "mark": "passed",
+      "claim": "| Diluted EPS (GAAP) | $2.12 | – | 8‑K Ex99.1, line 40 |",
+      "sources": [
+        {
+          "filename": "10-K_2026-02-05.txt",
+          "lines": [
+            40
+          ],
+          "valid": true,
+          "excerpts": [
+            {
+              "line": 40,
+              "text": "3.125% Senior Notes due 2034"
+            }
+          ]
+        }
+      ],
+      "facts": [],
+      "checks": [
+        "The cited line number exists in 10-K_2026-02-05.txt."
+      ]
+    },
+    {
+      "id": "C018",
+      "mark": "passed",
+      "claim": "| Operating income | $40,576 million | +30 % vs. Q3 2025 | 8‑K Ex99.1, line 32 |",
+      "sources": [
+        {
+          "filename": "10-K_2026-02-05.txt",
+          "lines": [
+            32
+          ],
+          "valid": true,
+          "excerpts": [
+            {
+              "line": 32,
+              "text": "2.375% Senior Notes due 2028"
+            }
+          ]
+        }
+      ],
+      "facts": [],
+      "checks": [
+        "The cited line number exists in 10-K_2026-02-05.txt."
+      ]
+    },
+    {
+      "id": "C019",
+      "mark": "refused",
+      "claim": "| Operating margin | **32 %** (reported) | – | 8‑K Ex99.1, line 12 |",
+      "sources": [
+        {
+          "filename": "unresolved",
+          "lines": [
+            12
+          ],
+          "valid": false,
+          "excerpts": []
+        }
+      ],
+      "facts": [],
+      "checks": [
+        "The cited line is not present in unresolved.",
+        "Cited line is missing or outside unresolved."
+      ]
+    },
+    {
+      "id": "C020",
+      "mark": "refused",
+      "claim": "- Revenue: $331,839,000,000",
+      "sources": [],
+      "facts": [],
+      "checks": [
+        "No saved filing line or XBRL fact supports this claim.",
+        "No filing line or XBRL tag was found in this claim block."
+      ]
+    },
+    {
+      "id": "C021",
+      "mark": "refused",
+      "claim": "- Operating income: $155,237,000,000",
+      "sources": [],
+      "facts": [],
+      "checks": [
+        "No saved filing line or XBRL fact supports this claim.",
+        "No filing line or XBRL tag was found in this claim block."
+      ]
+    },
+    {
+      "id": "C022",
+      "mark": "refused",
+      "claim": "- **Operating margin** = **46.7808 %** (calculated as `155,237 / 331,839`)",
+      "sources": [],
+      "facts": [],
+      "checks": [
+        "No saved filing line or XBRL fact supports this claim.",
+        "No filing line or XBRL tag was found in this claim block.",
+        "Ratio definition is missing: operating income, revenue."
+      ]
+    },
+    {
+      "id": "C023",
+      "mark": "refused",
+      "claim": "| **Bear** | 4.0 % | 10.0 % | 2.0 % | **$70.16** |",
+      "sources": [],
+      "facts": [],
+      "checks": [
+        "No saved filing line or XBRL fact supports this claim.",
+        "No filing line or XBRL tag was found in this claim block."
+      ]
+    },
+    {
+      "id": "C024",
+      "mark": "refused",
+      "claim": "| **Base** | 7.0 % | 9.0 % | 2.5 % | **$96.64** |",
+      "sources": [],
+      "facts": [],
+      "checks": [
+        "No saved filing line or XBRL fact supports this claim.",
+        "No filing line or XBRL tag was found in this claim block."
+      ]
+    },
+    {
+      "id": "C025",
+      "mark": "refused",
+      "claim": "| **Bull** | 10.0 % | 8.5 % | 3.0 % | **$127.81** |",
+      "sources": [],
+      "facts": [],
+      "checks": [
+        "No saved filing line or XBRL fact supports this claim.",
+        "No filing line or XBRL tag was found in this claim block."
+      ]
+    },
+    {
+      "id": "C026",
+      "mark": "refused",
+      "claim": "- **ROE (average equity)**: 35.70 % (as shown in the worksheet).",
+      "sources": [],
+      "facts": [],
+      "checks": [
+        "No saved filing line or XBRL fact supports this claim.",
+        "No filing line or XBRL tag was found in this claim block."
+      ]
+    },
+    {
+      "id": "C027",
+      "mark": "refused",
+      "claim": "- **Debt‑to‑equity**: 11.69 % (as shown in the worksheet).",
+      "sources": [],
+      "facts": [],
+      "checks": [
+        "No saved filing line or XBRL fact supports this claim.",
+        "No filing line or XBRL tag was found in this claim block."
+      ]
+    },
+    {
+      "id": "C028",
+      "mark": "refused",
+      "claim": "- **Allocation percentage**: 0.0 %",
+      "sources": [],
+      "facts": [],
+      "checks": [
+        "No saved filing line or XBRL fact supports this claim.",
+        "No filing line or XBRL tag was found in this claim block."
+      ]
+    },
+    {
+      "id": "C029",
+      "mark": "refused",
+      "claim": "- **Dollar purchase size**: $0.00",
+      "sources": [],
+      "facts": [],
+      "checks": [
+        "No saved filing line or XBRL fact supports this claim.",
+        "No filing line or XBRL tag was found in this claim block."
+      ]
+    },
+    {
+      "id": "C030",
+      "mark": "refused",
+      "claim": "Insight: ** Operating margin for FY 2025 was **32.03 %** (Operating income $129,039 M ÷ Total revenue $402,836 M) as shown in the 10‑K (`goog-20251231.htm`, accession **0001652044-26-000018**, line 650).",
+      "sources": [
+        {
+          "filename": "unresolved",
+          "lines": [
+            650
+          ],
+          "valid": false,
+          "excerpts": []
+        }
+      ],
+      "facts": [],
+      "checks": [
+        "The cited line is not present in unresolved.",
+        "Cited line is missing or outside unresolved."
+      ]
+    },
+    {
+      "id": "C031",
+      "mark": "refused",
+      "claim": "- **Acquisitions:** Definitive agreements to acquire **Wiz** (cloud‑security platform, $32 bn) and **Intersect** (data‑center & energy infrastructure, $4.8 bn) are slated to close in 2026【10‑K_2026-02-05.txt, line 00664‑00666, accession 0001652044-26-000018】. These deals will deepen cloud security capabilities and expand infrastructure capacity.",
+      "sources": [
+        {
+          "filename": "K_2026-02-05.txt",
+          "lines": [
+            664
+          ],
+          "valid": false,
+          "excerpts": []
+        }
+      ],
+      "facts": [],
+      "checks": [
+        "The cited line is not present in K_2026-02-05.txt.",
+        "Cited line is missing or outside K_2026-02-05.txt."
+      ]
+    },
+    {
+      "id": "C032",
+      "mark": "refused",
+      "claim": "- **Power‑purchase agreement:** A 10‑year, $9.9 bn lease‑type agreement executed in Jan 2026 ties future electricity costs to a specific supplier, creating a long‑term operating dependency【10‑K_2026-02-05.txt, line 00558, accession 0001652044-26-000018】. Monitoring energy‑price volatility and contract compliance is advisable.",
+      "sources": [
+        {
+          "filename": "K_2026-02-05.txt",
+          "lines": [
+            558
+          ],
+          "valid": false,
+          "excerpts": []
+        }
+      ],
+      "facts": [],
+      "checks": [
+        "The cited line is not present in K_2026-02-05.txt.",
+        "Cited line is missing or outside K_2026-02-05.txt."
+      ]
+    },
+    {
+      "id": "C033",
+      "mark": "refused",
+      "claim": "Insight: Alphabet’s ongoing EU competition investigation and the associated €3.5 bn fine pose a regulatory risk that could compress margins and affect cash flow (10‑K_2026-02-05.txt, accession 0001652044-26-000018, lines 00666‑00667).",
+      "sources": [
+        {
+          "filename": "K_2026-02-05.txt",
+          "lines": [
+            666
+          ],
+          "valid": false,
+          "excerpts": []
+        }
+      ],
+      "facts": [],
+      "checks": [
+        "The cited line is not present in K_2026-02-05.txt.",
+        "Cited line is missing or outside K_2026-02-05.txt."
+      ]
+    }
+  ],
+  "verifier_marks": {
+    "mark": "refused",
+    "checks": [
+      "C001 is marked unsupported: Insight: Alphabet’s reliance on custom AI‑optimized hardware (TPUs) and a multi‑year power‑purchase agreement creates a strategic dependency on semiconductor supply chains and long",
+      "C003 is marked unsupported: | Operating income | $129,039,000,000 | $112,390,000,000 | **OperatingIncomeLoss** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 650 |",
+      "C004 is marked unsupported: | Net income | $132,170,000,000 | $100,118,000,000 | **NetIncomeLoss** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 653 |",
+      "C005 is marked unsupported: | Diluted EPS | $10.81 | $8.04 | **EarningsPerShareDiluted** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 2122 |",
+      "C006 is marked unsupported: | Stockholders’ equity | $415,265,000,000 | $325,084,000,000 | **StockholdersEquity** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 1150* |",
+      "C007 is marked unsupported: | Current debt (short‑term portion of long‑term debt) | $1,996,000,000 | $999,000,000 | **LongTermDebtCurrent** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018",
+      "C008 is marked unsupported: | Non‑current debt | $46,547,000,000 | $10,883,000,000 | **LongTermDebtNoncurrent** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 1399 |",
+      "C009 is marked unsupported: | Operating cash flow (net cash from operating activities) | $164,713,000,000 | $125,299,000,000 | **NetCashProvidedByUsedInOperatingActivities** | 2025‑12‑31 | `goog-20251231.htm`",
+      "C010 is marked unsupported: | Capital expenditures (Capex) | $91,447,000,000 | $52,535,000,000 | **PaymentsToAcquirePropertyPlantAndEquipment** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-00",
+      "C011 is marked unsupported: - **Revenue growth** = `(latest revenue − prior revenue) / prior revenue`  \n  = `(402,836,000,000 − 350,018,000,000) / 350,018,000,000` = **15.0901 %**",
+      "C012 is marked unsupported: - **Operating margin** = `operating income / total revenue`  \n  = `129,039,000,000 / 402,836,000,000` = **32.0326 %**",
+      "C013 is marked unsupported: - **Return on average equity** = `net income / ((ending equity + beginning equity) / 2)`  \n  = `132,170,000,000 / ((415,265,000,000 + 325,084,000,000) / 2)` = **35.7048 %**",
+      "C014 is marked unsupported: - **Debt‑to‑equity** = `(current debt + non‑current debt) / stockholders’ equity`  \n  = `(1,996,000,000 + 46,547,000,000) / 415,265,000,000` = **11.6896 %**",
+      "C015 is marked unsupported: - **Free cash flow** = `cash from operations − capex`  \n  = `164,713,000,000 − 91,447,000,000` = **$73,266,000,000**",
+      "C016 is marked unsupported: | Total revenues (GAAP) | $127,577 million | **+25 %** vs. Q3 2025 | 8‑K Ex99.1, lines 27‑28 |",
+      "C017 is marked unsupported: | Diluted EPS (GAAP) | $2.12 | – | 8‑K Ex99.1, line 40 |",
+      "C018 is marked unsupported: | Operating income | $40,576 million | +30 % vs. Q3 2025 | 8‑K Ex99.1, line 32 |",
+      "C019 is marked unsupported: | Operating margin | **32 %** (reported) | – | 8‑K Ex99.1, line 12 |",
+      "C020 is marked unsupported: - Revenue: $331,839,000,000",
+      "C021 is marked unsupported: - Operating income: $155,237,000,000",
+      "C022 is marked unsupported: - **Operating margin** = **46.7808 %** (calculated as `155,237 / 331,839`)",
+      "C023 is marked unsupported: | **Bear** | 4.0 % | 10.0 % | 2.0 % | **$70.16** |",
+      "C024 is marked unsupported: | **Base** | 7.0 % | 9.0 % | 2.5 % | **$96.64** |",
+      "C025 is marked unsupported: | **Bull** | 10.0 % | 8.5 % | 3.0 % | **$127.81** |",
+      "C026 is marked unsupported: - **ROE (average equity)**: 35.70 % (as shown in the worksheet).",
+      "C027 is marked unsupported: - **Debt‑to‑equity**: 11.69 % (as shown in the worksheet).",
+      "C028 is marked unsupported: - **Allocation percentage**: 0.0 %",
+      "C029 is marked unsupported: - **Dollar purchase size**: $0.00",
+      "C030 is marked unsupported: Insight: ** Operating margin for FY 2025 was **32.03 %** (Operating income $129,039 M ÷ Total revenue $402,836 M) as shown in the 10‑K (`goog-20251231.htm`, accession **0001652044-",
+      "C031 is marked unsupported: - **Acquisitions:** Definitive agreements to acquire **Wiz** (cloud‑security platform, $32 bn) and **Intersect** (data‑center & energy infrastructure, $4.8 bn) are slated to close ",
+      "C032 is marked unsupported: - **Power‑purchase agreement:** A 10‑year, $9.9 bn lease‑type agreement executed in Jan 2026 ties future electricity costs to a specific supplier, creating a long‑term operating de",
+      "C033 is marked unsupported: Insight: Alphabet’s ongoing EU competition investigation and the associated €3.5 bn fine pose a regulatory risk that could compress margins and affect cash flow (10‑K_2026-02-05.tx"
+    ]
+  }
+}

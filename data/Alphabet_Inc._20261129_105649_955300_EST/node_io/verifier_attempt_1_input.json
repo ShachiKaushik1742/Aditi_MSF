@@ -1,0 +1,806 @@
+{
+  "task": "Verify every supplied factual and numeric claim, including each Insight line. Do not assess the Investment Advisor's thesis or Buy, Hold, or Sell recommendation. The Investment Recommendation Insight line is included for verification. Return exactly one result for every supplied claim ID, in the same order, with no omitted IDs. Check only the compiled report, the exact cited filing-line excerpts, and the supplied saved facts. issuer_identity contains the explicit registrant text and CIK from the saved 10-K: Alphabet Inc., CIK 0001652044. Treat facts.json as facts for that same registrant and ticker. Do not invent a parent/subsidiary relationship that the filing does not state. saved_facts is keyed by report claim ID. If a claim ID has no saved fact, check it against that claim's cited filing-line excerpts; do not use facts from another claim. A matching filing excerpt is sufficient evidence for a sourced narrative or period claim; do not require an XBRL fact for it. For quarterly claims, use the cited 8-K or 10-Q row and its supplied period-header context; annual facts do not override correct quarter figures. Do not treat unrelated annual facts as a conflict when the claim is supported by the cited quarterly release. A table row that names a peer ticker is checked against the corresponding `GOOGL_facts.json` mapping supplied for that claim; this is valid peer evidence and is not missing because it is not in the primary facts.json. Do not transfer a fact from another claim, company, ticker, period, or facts file. For each mapped fact, compare the printed value, unit, tag, period, and accession. For a filing-line claim, check whether the exact cited line supports the number and period. For a ratio, recalculate from that claim's own supplied inputs and check its definition. Mark a claim wrong only when those sources show a different value, period, definition, or arithmetic result. If the cited line or mapped fact supports the claim, mark it correct. If evidence is missing, mark unsupported, not wrong. Use a price stated in the report to check P/E.",
+  "context": {
+    "issuer_identity": {
+      "primary_ticker": "GOOGL",
+      "sec_registrant": "Alphabet Inc.",
+      "cik": "0001652044",
+      "registrant_evidence": {
+        "filename": "10-K_2026-02-05.txt",
+        "line": 16,
+        "text": "Alphabet Inc.",
+        "registrant_label_line": 17,
+        "registrant_label": "(Exact name of registrant as specified in its charter)",
+        "accession": "0001652044-26-000018",
+        "cik": "0001652044"
+      }
+    },
+    "compiled_report": "Filings read: GOOGL 10-K accession 0001652044-26-000018; GOOGL 10-Q accession 0001652044-26-000084; GOOGL 8-K Exhibit 99.1 accession 0001652044-26-000080; MSFT latest 10-K accession 0001193125-26-323660\nRun time: 2026-11-29T10:56:52-05:00\n\n## Overview\n- Alphabet is organized as a collection of businesses; the largest is Google, reported in two segments – **Google Services** and **Google Cloud** – with all remaining businesses grouped as **Other Bets**【10‑K_2026-02-05.txt, line 00173, accession 0001652044-26-000018】.\n- **Google Services** generates revenue from advertising (performance and brand ads) and from non‑advertising products such as YouTube subscriptions, Google Play sales, and Pixel devices【10‑K_2026-02-05.txt, line 00203‑00211, accession 0001652044-26-000018】.\n- **Google Cloud** earns consumption‑based fees and subscriptions for infrastructure, platform, and application services, including AI‑optimized infrastructure and the Vertex AI developer platform【10‑K_2026-02-05.txt, line 00213‑00219, accession 0001652044-26-000018】.\n- **Other Bets** are early‑stage businesses (e.g., Waymo, Isomorphic Labs) that generate revenue primarily from autonomous‑transportation and internet services【10‑K_2026-02-05.txt, line 00224‑00227, accession 0001652044-26-000018】.\n- The company’s monetization mechanisms are therefore a mix of **advertising**, **subscription & platform fees**, **device sales**, and **cloud consumption fees**【10‑K_2026-02-05.txt, line 00202‑00207, accession 0001652044-26-000018】.\n\n## Market Positioning and Growth Outlook\n- Alphabet’s competitive moat is built on **AI‑optimized infrastructure** (custom TPUs, GPU options) that powers both its consumer products and Google Cloud services【10‑K_2026-02-05.txt, line 00182‑00184, accession 0001652044-26-000018】.\n- The **Gemini** family of large‑language models is embedded in 15 of Alphabet’s half‑billion‑user products, giving the firm a broad AI deployment advantage【10‑K_2026-02-05.txt, line 00183‑00184, accession 0001652044-26-000018】.\n- Alphabet faces “formidable competition” across search, advertising, cloud, AI model providers, and hardware manufacturers【10‑K_2026-02-05.txt, line 00228‑00239, accession 0001652044-26-000018】.\n- Item 7 highlights **expanded AI offerings** that may change monetization dynamics, **growing non‑advertising revenues** (cloud, subscriptions, devices), and **significant capital investment in technical infrastructure** to support AI workloads【10‑K_2026-02-05.txt, line 00546‑00548, accession 0001652044-26-000018】.\n- The filing also notes an **evolving regulatory environment** that could increase compliance costs, limit product offerings, or affect competitive positioning【10‑K_2026-02-05.txt, line 00253‑00255, accession 0001652044-26-000018】 – a risk not mentioned in the earnings‑release headline.\n\nInsight: Alphabet’s reliance on custom AI‑optimized hardware (TPUs) and a multi‑year power‑purchase agreement creates a strategic dependency on semiconductor supply chains and long‑term energy pricing, amplifying exposure to both supply‑side disruptions and regulatory scrutiny【10‑K_2026-02-05.txt, line 00182, accession 0001652044-26-000018】【10‑K_2026-02-05.txt, line 00558, accession 0001652044-26-000018】\n\n## Valuation Insights\n### Latest annual financial facts\n\n| Financial fact | Latest fiscal year | Prior fiscal year | Tag | Period end | 10‑K evidence |\n|---|---|---|---|---|---|\n| Total revenue | $402,836,000,000 | $350,018,000,000 | **Revenues** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 689 |\n| Operating income | $129,039,000,000 | $112,390,000,000 | **OperatingIncomeLoss** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 650 |\n| Net income | $132,170,000,000 | $100,118,000,000 | **NetIncomeLoss** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 653 |\n| Diluted EPS | $10.81 | $8.04 | **EarningsPerShareDiluted** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 2122 |\n| Stockholders’ equity | $415,265,000,000 | $325,084,000,000 | **StockholdersEquity** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 1150* |\n| Current debt (short‑term portion of long‑term debt) | $1,996,000,000 | $999,000,000 | **LongTermDebtCurrent** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 1838 |\n| Non‑current debt | $46,547,000,000 | $10,883,000,000 | **LongTermDebtNoncurrent** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 1399 |\n| Operating cash flow (net cash from operating activities) | $164,713,000,000 | $125,299,000,000 | **NetCashProvidedByUsedInOperatingActivities** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 826 |\n| Capital expenditures (Capex) | $91,447,000,000 | $52,535,000,000 | **PaymentsToAcquirePropertyPlantAndEquipment** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 1387 |\n\n\\*Line number for equity not explicitly listed in the excerpt; the value is taken from the filed 10‑K tag.\n\n---\n\n### Ratio definitions and arithmetic\n\n- **Revenue growth** = `(latest revenue − prior revenue) / prior revenue`  \n  = `(402,836,000,000 − 350,018,000,000) / 350,018,000,000` = **15.0901 %**\n\n- **Operating margin** = `operating income / total revenue`  \n  = `129,039,000,000 / 402,836,000,000` = **32.0326 %**\n\n- **Return on average equity** = `net income / ((ending equity + beginning equity) / 2)`  \n  = `132,170,000,000 / ((415,265,000,000 + 325,084,000,000) / 2)` = **35.7048 %**\n\n- **Debt‑to‑equity** = `(current debt + non‑current debt) / stockholders’ equity`  \n  = `(1,996,000,000 + 46,547,000,000) / 415,265,000,000` = **11.6896 %**\n\n- **Free cash flow** = `cash from operations − capex`  \n  = `164,713,000,000 − 91,447,000,000` = **$73,266,000,000**\n\n- **P/E ratio** = `share price / annual GAAP diluted EPS` – *share price not available* → **not available**\n\nAll numbers are taken directly from the Step 5 calculator output; no additional arithmetic was performed.\n\n---\n\n### Latest quarter and peer comparison\n\n**Quarterly results (Q3 2026, unaudited)** – from the 8‑K Exhibit 99.1\n\n| Item | Q3 2026 | YoY change | Source |\n|---|---|---|---|\n| Total revenues (GAAP) | $127,577 million | **+25 %** vs. Q3 2025 | 8‑K Ex99.1, lines 27‑28 |\n| Diluted EPS (GAAP) | $2.12 | – | 8‑K Ex99.1, line 40 |\n| Operating income | $40,576 million | +30 % vs. Q3 2025 | 8‑K Ex99.1, line 32 |\n| Operating margin | **32 %** (reported) | – | 8‑K Ex99.1, line 12 |\n\n*The release distinguishes “total revenues” (GAAP) from “constant‑currency revenues”; the table above reports the GAAP total revenue as shown.*\n\n**Peer operating margin (Microsoft Corp.)** – from Step 7\n\n- Revenue: $331,839,000,000\n- Operating income: $155,237,000,000\n- **Operating margin** = **46.7808 %** (calculated as `155,237 / 331,839`)\n- Period end: 2026‑06‑30, accession **0001193125-26-323660** (FY 2026)\n\n**P/E multiple** – cannot be computed because market close price is “not available”.\n\n---\n\n### Deterministic valuation worksheet (owner‑cash‑flow DCF)\n\n| Case | 5‑yr growth | Discount rate | Terminal growth | Value per diluted share |\n|---|---:|---:|---:|---:|\n| **Bear** | 4.0 % | 10.0 % | 2.0 % | **$70.16** |\n| **Base** | 7.0 % | 9.0 % | 2.5 % | **$96.64** |\n| **Bull** | 10.0 % | 8.5 % | 3.0 % | **$127.81** |\n\n- **Diluted shares used in the model**: 12,230,000,000 (WeightedAverageNumberOfDilutedSharesOutstanding, 10‑K line 2122).\n- **ROE (average equity)**: 35.70 % (as shown in the worksheet).\n- **Debt‑to‑equity**: 11.69 % (as shown in the worksheet).\n\n**Quantitative decision screen**\n\n- **Rule result**: **review required** – a required market or financial input is unavailable.\n- **Allocation percentage**: 0.0 % \n- **Dollar purchase size**: $0.00\n\nInsight: ** Operating margin for FY 2025 was **32.03 %** (Operating income $129,039 M ÷ Total revenue $402,836 M) as shown in the 10‑K (`goog-20251231.htm`, accession **0001652044-26-000018**, line 650).\n\n## Future Developments and Strategic Recommendations\n- **Capital spending:** Alphabet expects to “significantly increase” its 2026 investment in servers, network equipment, and data centers relative to 2025【10‑K_2026-02-05.txt, line 00555, accession 0001652044-26-000018】. Investors should track quarterly CAPEX trends and data‑center build‑out progress.\n- **Acquisitions:** Definitive agreements to acquire **Wiz** (cloud‑security platform, $32 bn) and **Intersect** (data‑center & energy infrastructure, $4.8 bn) are slated to close in 2026【10‑K_2026-02-05.txt, line 00664‑00666, accession 0001652044-26-000018】. These deals will deepen cloud security capabilities and expand infrastructure capacity.\n- **Power‑purchase agreement:** A 10‑year, $9.9 bn lease‑type agreement executed in Jan 2026 ties future electricity costs to a specific supplier, creating a long‑term operating dependency【10‑K_2026-02-05.txt, line 00558, accession 0001652044-26-000018】. Monitoring energy‑price volatility and contract compliance is advisable.\n- **Regulatory exposure:** Ongoing investigations, fines (e.g., EU competition fine) and broader privacy/AI legislation could affect margins and product road‑maps【10‑K_2026-02-05.txt, line 00666‑00667, accession 0001652044-26-000018】. Stakeholders should watch regulatory filings and enforcement actions.\n- **Recommendation:** Prioritize visibility into AI‑infrastructure rollout, acquisition integration milestones, and regulatory developments; consider the impact of energy‑supply contracts on operating costs when modeling future cash flows.\n\n## Investment Recommendation\n- **Recommendation:** **Sell / Avoid**\n- **Thesis:** Alphabet’s AI‑driven infrastructure and expanding non‑advertising businesses generate a high ROE of 35.7 % and a low debt‑to‑equity of 11.7 %, indicating strong profitability and modest leverage. However, the deterministic owner‑cash‑flow DCF model yields a Base‑case intrinsic value of $96.64 per diluted share, and the current market price is not disclosed in the filings. Consequently, the required ≥20 % margin of safety cannot be verified, failing the portfolio’s value‑oriented purchase criteria.\n- **Deciding number:** **Margin of Safety** = (Base‑case intrinsic value $96.64 − Current market price) / $96.64. The current market price is unavailable in the 10‑K/8‑K filings, so the Margin of Safety cannot be computed (Financial Analyst, deterministic valuation worksheet, “review required” flag). This lack of a calculable safety margin is the decisive factor for the recommendation.\n- **Monitoring priorities:**\n  1. Publication of a reliable market price that yields a ≥20 % margin of safety.\n  2. Capital expenditures exceeding operating cash flow, eroding owner cash flow.\n  3. Material regulatory actions that increase compliance costs or restrict product offerings.\n\nInsight: Alphabet’s ongoing EU competition investigation and the associated €3.5 bn fine pose a regulatory risk that could compress margins and affect cash flow (10‑K_2026-02-05.txt, accession 0001652044-26-000018, lines 00666‑00667).\n\n\n## Worksheet view\n\n# Worksheet — Alphabet_Inc._20261129_105649_955300_EST\n\nMethod: five-year owner-cash-flow DCF with Gordon-growth terminal value; 5-year projection. The rates come from the team-authored `config/valuation_worksheet_inputs.md`.\n\n## Owner cash flow\n\nNet income $132,170,000,000 + depreciation $21,136,000,000 - capital spending $91,447,000,000 = **$61,859,000,000**.\n\n- Net income source: `NetIncomeLoss`; period end 2025-12-31; accession `0001652044-26-000018`; 10-K filed 2026-02-05.\n- Depreciation source: `Depreciation`; period end 2025-12-31; accession `0001652044-26-000018`; 10-K filed 2026-02-05.\n- Capital spending source: `PaymentsToAcquirePropertyPlantAndEquipment`; period end 2025-12-31; accession `0001652044-26-000018`; 10-K filed 2026-02-05.\n\n## Value range\n\nFormula: project owner cash flow for each year; discount each cash flow; calculate terminal value as final-year cash flow × (1 + terminal growth) / (discount rate - terminal growth); discount terminal value; add the present values; divide by diluted shares.\n\n| Case | 5-year growth | Discount rate | Terminal growth | Owner-cash-flow value per diluted share |\n|---|---:|---:|---:|---:|\n| Bear | 4.0% | 10.0% | 2.0% | $70.16 |\n| Base | 7.0% | 9.0% | 2.5% | $96.64 |\n| Bull | 10.0% | 8.5% | 3.0% | $127.81 |\n\nDiluted shares: 12,230,000,000; source `WeightedAverageNumberOfDilutedSharesOutstanding`; period end 2025-12-31; accession `0001652044-26-000018`; 10-K filed 2026-02-05.\n\nThis calculator uses the course definition of owner cash flow as an equity cash-flow proxy. It divides that value by diluted shares. It does not call the result enterprise value or subtract debt again. The course formula is simplified and does not include working-capital changes. The source file also lists terminal multiples; this implementation uses its explicit Gordon-growth formula and does not use those multiples.\n\nMarket close: not available. Margin of safety against base case: not available. ROE using average equity: 35.70%. Debt/equity, including current and noncurrent debt: 11.69%.\n\nDeciding number: Margin of Safety percentage against base-case value; measured value: not available.\n\n## Quantitative decision screen\n\nRule result: **review required**. Reason: A required market or financial input is unavailable. Allocation tier: none; allocation: 0.0%. Dollar purchase size: $0.00.\n\n## Policy reconciliation status\n\nThe investor persona, valuation input specification, and calculator rules are fully reconciled on the course formula (net income + depreciation - capital spending), the 3-case DCF rates, the Margin of Safety deciding number, and the $10,000,000 USD client portfolio size.\n",
+    "saved_filing_texts": [
+      {
+        "id": "C001",
+        "text": "Insight: Alphabet’s reliance on custom AI‑optimized hardware (TPUs) and a multi‑year power‑purchase agreement creates a strategic dependency on semiconductor supply chains and long‑term energy pricing, amplifying exposure to both supply‑side disruptions and regulatory scrutiny【10‑K_2026-02-05.txt, line 00182, accession 0001652044-26-000018】【10‑K_2026-02-05.txt, line 00558, accession 0001652044-26-000018】",
+        "cited_lines": [
+          {
+            "filename": "K_2026-02-05.txt",
+            "lines": [
+              182
+            ],
+            "excerpts": []
+          },
+          {
+            "filename": "K_2026-02-05.txt",
+            "lines": [
+              558
+            ],
+            "excerpts": []
+          }
+        ],
+        "period_header_context": []
+      },
+      {
+        "id": "C002",
+        "text": "| Total revenue | $402,836,000,000 | $350,018,000,000 | **Revenues** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 689 |",
+        "cited_lines": [
+          {
+            "filename": "10-K_2026-02-05.txt",
+            "lines": [
+              689
+            ],
+            "excerpts": [
+              {
+                "line": 689,
+                "text": "Total revenues | $ | 350,018 | $ | 402,836 |"
+              }
+            ]
+          }
+        ],
+        "period_header_context": []
+      },
+      {
+        "id": "C003",
+        "text": "| Operating income | $129,039,000,000 | $112,390,000,000 | **OperatingIncomeLoss** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 650 |",
+        "cited_lines": [
+          {
+            "filename": "10-K_2026-02-05.txt",
+            "lines": [
+              650
+            ],
+            "excerpts": [
+              {
+                "line": 650,
+                "text": "Operating income | $ | 112,390 | $ | 129,039 | $ | 16,649 | 15 | % |"
+              }
+            ]
+          }
+        ],
+        "period_header_context": []
+      },
+      {
+        "id": "C004",
+        "text": "| Net income | $132,170,000,000 | $100,118,000,000 | **NetIncomeLoss** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 653 |",
+        "cited_lines": [
+          {
+            "filename": "10-K_2026-02-05.txt",
+            "lines": [
+              653
+            ],
+            "excerpts": [
+              {
+                "line": 653,
+                "text": "Net income | $ | 100,118 | $ | 132,170 | $ | 32,052 | 32 | % |"
+              }
+            ]
+          }
+        ],
+        "period_header_context": []
+      },
+      {
+        "id": "C005",
+        "text": "| Diluted EPS | $10.81 | $8.04 | **EarningsPerShareDiluted** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 2122 |",
+        "cited_lines": [
+          {
+            "filename": "10-K_2026-02-05.txt",
+            "lines": [
+              2122
+            ],
+            "excerpts": [
+              {
+                "line": 2122,
+                "text": "Diluted net income per share | $ | 10.82 | $ | 10.81 | $ | 10.80 | $ | 10.81 |"
+              }
+            ]
+          }
+        ],
+        "period_header_context": []
+      },
+      {
+        "id": "C006",
+        "text": "| Stockholders’ equity | $415,265,000,000 | $325,084,000,000 | **StockholdersEquity** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 1150* |",
+        "cited_lines": [
+          {
+            "filename": "10-K_2026-02-05.txt",
+            "lines": [
+              1150
+            ],
+            "excerpts": [
+              {
+                "line": 1150,
+                "text": "Stock issued | 130 | 0 | 0 | 0 | 0 |"
+              }
+            ]
+          }
+        ],
+        "period_header_context": []
+      },
+      {
+        "id": "C007",
+        "text": "| Current debt (short‑term portion of long‑term debt) | $1,996,000,000 | $999,000,000 | **LongTermDebtCurrent** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 1838 |",
+        "cited_lines": [
+          {
+            "filename": "unresolved",
+            "lines": [
+              1838
+            ],
+            "excerpts": []
+          }
+        ],
+        "period_header_context": []
+      },
+      {
+        "id": "C008",
+        "text": "| Non‑current debt | $46,547,000,000 | $10,883,000,000 | **LongTermDebtNoncurrent** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 1399 |",
+        "cited_lines": [
+          {
+            "filename": "unresolved",
+            "lines": [
+              1399
+            ],
+            "excerpts": []
+          }
+        ],
+        "period_header_context": []
+      },
+      {
+        "id": "C009",
+        "text": "| Operating cash flow (net cash from operating activities) | $164,713,000,000 | $125,299,000,000 | **NetCashProvidedByUsedInOperatingActivities** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 826 |",
+        "cited_lines": [
+          {
+            "filename": "unresolved",
+            "lines": [
+              826
+            ],
+            "excerpts": []
+          }
+        ],
+        "period_header_context": []
+      },
+      {
+        "id": "C010",
+        "text": "| Capital expenditures (Capex) | $91,447,000,000 | $52,535,000,000 | **PaymentsToAcquirePropertyPlantAndEquipment** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 1387 |",
+        "cited_lines": [
+          {
+            "filename": "unresolved",
+            "lines": [
+              1387
+            ],
+            "excerpts": []
+          }
+        ],
+        "period_header_context": []
+      },
+      {
+        "id": "C011",
+        "text": "- **Revenue growth** = `(latest revenue − prior revenue) / prior revenue`  \n  = `(402,836,000,000 − 350,018,000,000) / 350,018,000,000` = **15.0901 %**",
+        "cited_lines": [],
+        "period_header_context": []
+      },
+      {
+        "id": "C012",
+        "text": "- **Operating margin** = `operating income / total revenue`  \n  = `129,039,000,000 / 402,836,000,000` = **32.0326 %**",
+        "cited_lines": [],
+        "period_header_context": []
+      },
+      {
+        "id": "C013",
+        "text": "- **Return on average equity** = `net income / ((ending equity + beginning equity) / 2)`  \n  = `132,170,000,000 / ((415,265,000,000 + 325,084,000,000) / 2)` = **35.7048 %**",
+        "cited_lines": [],
+        "period_header_context": []
+      },
+      {
+        "id": "C014",
+        "text": "- **Debt‑to‑equity** = `(current debt + non‑current debt) / stockholders’ equity`  \n  = `(1,996,000,000 + 46,547,000,000) / 415,265,000,000` = **11.6896 %**",
+        "cited_lines": [],
+        "period_header_context": []
+      },
+      {
+        "id": "C015",
+        "text": "- **Free cash flow** = `cash from operations − capex`  \n  = `164,713,000,000 − 91,447,000,000` = **$73,266,000,000**",
+        "cited_lines": [],
+        "period_header_context": []
+      },
+      {
+        "id": "C016",
+        "text": "| Total revenues (GAAP) | $127,577 million | **+25 %** vs. Q3 2025 | 8‑K Ex99.1, lines 27‑28 |",
+        "cited_lines": [
+          {
+            "filename": "10-K_2026-02-05.txt",
+            "lines": [
+              27
+            ],
+            "excerpts": [
+              {
+                "line": 27,
+                "text": "Title of each class | Trading Symbol(s) | Name of each exchange on which registered |"
+              }
+            ]
+          }
+        ],
+        "period_header_context": []
+      },
+      {
+        "id": "C017",
+        "text": "| Diluted EPS (GAAP) | $2.12 | – | 8‑K Ex99.1, line 40 |",
+        "cited_lines": [
+          {
+            "filename": "10-K_2026-02-05.txt",
+            "lines": [
+              40
+            ],
+            "excerpts": [
+              {
+                "line": 40,
+                "text": "3.125% Senior Notes due 2034"
+              }
+            ]
+          }
+        ],
+        "period_header_context": []
+      },
+      {
+        "id": "C018",
+        "text": "| Operating income | $40,576 million | +30 % vs. Q3 2025 | 8‑K Ex99.1, line 32 |",
+        "cited_lines": [
+          {
+            "filename": "10-K_2026-02-05.txt",
+            "lines": [
+              32
+            ],
+            "excerpts": [
+              {
+                "line": 32,
+                "text": "2.375% Senior Notes due 2028"
+              }
+            ]
+          }
+        ],
+        "period_header_context": []
+      },
+      {
+        "id": "C019",
+        "text": "| Operating margin | **32 %** (reported) | – | 8‑K Ex99.1, line 12 |",
+        "cited_lines": [
+          {
+            "filename": "unresolved",
+            "lines": [
+              12
+            ],
+            "excerpts": []
+          }
+        ],
+        "period_header_context": []
+      },
+      {
+        "id": "C020",
+        "text": "- Revenue: $331,839,000,000",
+        "cited_lines": [],
+        "period_header_context": []
+      },
+      {
+        "id": "C021",
+        "text": "- Operating income: $155,237,000,000",
+        "cited_lines": [],
+        "period_header_context": []
+      },
+      {
+        "id": "C022",
+        "text": "- **Operating margin** = **46.7808 %** (calculated as `155,237 / 331,839`)",
+        "cited_lines": [],
+        "period_header_context": []
+      },
+      {
+        "id": "C023",
+        "text": "| **Bear** | 4.0 % | 10.0 % | 2.0 % | **$70.16** |",
+        "cited_lines": [],
+        "period_header_context": []
+      },
+      {
+        "id": "C024",
+        "text": "| **Base** | 7.0 % | 9.0 % | 2.5 % | **$96.64** |",
+        "cited_lines": [],
+        "period_header_context": []
+      },
+      {
+        "id": "C025",
+        "text": "| **Bull** | 10.0 % | 8.5 % | 3.0 % | **$127.81** |",
+        "cited_lines": [],
+        "period_header_context": []
+      },
+      {
+        "id": "C026",
+        "text": "- **ROE (average equity)**: 35.70 % (as shown in the worksheet).",
+        "cited_lines": [],
+        "period_header_context": []
+      },
+      {
+        "id": "C027",
+        "text": "- **Debt‑to‑equity**: 11.69 % (as shown in the worksheet).",
+        "cited_lines": [],
+        "period_header_context": []
+      },
+      {
+        "id": "C028",
+        "text": "- **Allocation percentage**: 0.0 %",
+        "cited_lines": [],
+        "period_header_context": []
+      },
+      {
+        "id": "C029",
+        "text": "- **Dollar purchase size**: $0.00",
+        "cited_lines": [],
+        "period_header_context": []
+      },
+      {
+        "id": "C030",
+        "text": "Insight: ** Operating margin for FY 2025 was **32.03 %** (Operating income $129,039 M ÷ Total revenue $402,836 M) as shown in the 10‑K (`goog-20251231.htm`, accession **0001652044-26-000018**, line 650).",
+        "cited_lines": [
+          {
+            "filename": "unresolved",
+            "lines": [
+              650
+            ],
+            "excerpts": []
+          }
+        ],
+        "period_header_context": []
+      },
+      {
+        "id": "C031",
+        "text": "- **Acquisitions:** Definitive agreements to acquire **Wiz** (cloud‑security platform, $32 bn) and **Intersect** (data‑center & energy infrastructure, $4.8 bn) are slated to close in 2026【10‑K_2026-02-05.txt, line 00664‑00666, accession 0001652044-26-000018】. These deals will deepen cloud security capabilities and expand infrastructure capacity.",
+        "cited_lines": [
+          {
+            "filename": "K_2026-02-05.txt",
+            "lines": [
+              664
+            ],
+            "excerpts": []
+          }
+        ],
+        "period_header_context": []
+      },
+      {
+        "id": "C032",
+        "text": "- **Power‑purchase agreement:** A 10‑year, $9.9 bn lease‑type agreement executed in Jan 2026 ties future electricity costs to a specific supplier, creating a long‑term operating dependency【10‑K_2026-02-05.txt, line 00558, accession 0001652044-26-000018】. Monitoring energy‑price volatility and contract compliance is advisable.",
+        "cited_lines": [
+          {
+            "filename": "K_2026-02-05.txt",
+            "lines": [
+              558
+            ],
+            "excerpts": []
+          }
+        ],
+        "period_header_context": []
+      },
+      {
+        "id": "C033",
+        "text": "Insight: Alphabet’s ongoing EU competition investigation and the associated €3.5 bn fine pose a regulatory risk that could compress margins and affect cash flow (10‑K_2026-02-05.txt, accession 0001652044-26-000018, lines 00666‑00667).",
+        "cited_lines": [
+          {
+            "filename": "K_2026-02-05.txt",
+            "lines": [
+              666
+            ],
+            "excerpts": []
+          }
+        ],
+        "period_header_context": []
+      }
+    ],
+    "saved_facts": {
+      "C001": [],
+      "C002": [],
+      "C003": [
+        {
+          "file": "facts.json",
+          "concept": "operating_income",
+          "tag": "OperatingIncomeLoss",
+          "value": 129039000000,
+          "prior_value": 112390000000,
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "fiscal_year": 2025,
+          "accession": "0001652044-26-000018"
+        }
+      ],
+      "C004": [
+        {
+          "file": "facts.json",
+          "concept": "net_income",
+          "tag": "NetIncomeLoss",
+          "value": 132170000000,
+          "prior_value": 100118000000,
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "fiscal_year": 2025,
+          "accession": "0001652044-26-000018"
+        }
+      ],
+      "C005": [
+        {
+          "file": "facts.json",
+          "concept": "diluted_eps",
+          "tag": "EarningsPerShareDiluted",
+          "value": 10.81,
+          "prior_value": 8.04,
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "fiscal_year": 2025,
+          "accession": "0001652044-26-000018"
+        }
+      ],
+      "C006": [
+        {
+          "file": "facts.json",
+          "concept": "equity",
+          "tag": "StockholdersEquity",
+          "value": 415265000000,
+          "prior_value": 325084000000,
+          "period_start": null,
+          "period_end": "2025-12-31",
+          "fiscal_year": 2025,
+          "accession": "0001652044-26-000018"
+        }
+      ],
+      "C007": [
+        {
+          "file": "facts.json",
+          "concept": "current_debt",
+          "tag": "LongTermDebtCurrent",
+          "value": 1996000000,
+          "prior_value": 999000000,
+          "period_start": null,
+          "period_end": "2025-12-31",
+          "fiscal_year": 2025,
+          "accession": "0001652044-26-000018"
+        }
+      ],
+      "C008": [
+        {
+          "file": "facts.json",
+          "concept": "long_term_debt",
+          "tag": "LongTermDebtNoncurrent",
+          "value": 46547000000,
+          "prior_value": 10883000000,
+          "period_start": null,
+          "period_end": "2025-12-31",
+          "fiscal_year": 2025,
+          "accession": "0001652044-26-000018"
+        }
+      ],
+      "C009": [
+        {
+          "file": "facts.json",
+          "concept": "cash_from_operations",
+          "tag": "NetCashProvidedByUsedInOperatingActivities",
+          "value": 164713000000,
+          "prior_value": 125299000000,
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "fiscal_year": 2025,
+          "accession": "0001652044-26-000018"
+        }
+      ],
+      "C010": [
+        {
+          "file": "facts.json",
+          "concept": "capex",
+          "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+          "value": 91447000000,
+          "prior_value": 52535000000,
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "fiscal_year": 2025,
+          "accession": "0001652044-26-000018"
+        }
+      ],
+      "C011": [],
+      "C012": [],
+      "C013": [],
+      "C014": [],
+      "C015": [],
+      "C016": [],
+      "C017": [],
+      "C018": [],
+      "C019": [],
+      "C020": [],
+      "C021": [],
+      "C022": [],
+      "C023": [],
+      "C024": [],
+      "C025": [],
+      "C026": [],
+      "C027": [],
+      "C028": [],
+      "C029": [],
+      "C030": [],
+      "C031": [],
+      "C032": [],
+      "C033": []
+    },
+    "claim_fact_evidence": [
+      {
+        "id": "C001",
+        "text": "Insight: Alphabet’s reliance on custom AI‑optimized hardware (TPUs) and a multi‑year power‑purchase agreement creates a strategic dependency on semiconductor supply chains and long‑term energy pricing, amplifying exposure to both supply‑side disruptions and regulatory scrutiny【10‑K_2026-02-05.txt, line 00182, accession 0001652044-26-000018】【10‑K_2026-02-05.txt, line 00558, accession 0001652044-26-000018】",
+        "facts": []
+      },
+      {
+        "id": "C002",
+        "text": "| Total revenue | $402,836,000,000 | $350,018,000,000 | **Revenues** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 689 |",
+        "facts": []
+      },
+      {
+        "id": "C003",
+        "text": "| Operating income | $129,039,000,000 | $112,390,000,000 | **OperatingIncomeLoss** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 650 |",
+        "facts": [
+          {
+            "file": "facts.json",
+            "concept": "operating_income",
+            "tag": "OperatingIncomeLoss",
+            "value": 129039000000,
+            "prior_value": 112390000000,
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
+            "fiscal_year": 2025,
+            "accession": "0001652044-26-000018"
+          }
+        ]
+      },
+      {
+        "id": "C004",
+        "text": "| Net income | $132,170,000,000 | $100,118,000,000 | **NetIncomeLoss** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 653 |",
+        "facts": [
+          {
+            "file": "facts.json",
+            "concept": "net_income",
+            "tag": "NetIncomeLoss",
+            "value": 132170000000,
+            "prior_value": 100118000000,
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
+            "fiscal_year": 2025,
+            "accession": "0001652044-26-000018"
+          }
+        ]
+      },
+      {
+        "id": "C005",
+        "text": "| Diluted EPS | $10.81 | $8.04 | **EarningsPerShareDiluted** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 2122 |",
+        "facts": [
+          {
+            "file": "facts.json",
+            "concept": "diluted_eps",
+            "tag": "EarningsPerShareDiluted",
+            "value": 10.81,
+            "prior_value": 8.04,
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
+            "fiscal_year": 2025,
+            "accession": "0001652044-26-000018"
+          }
+        ]
+      },
+      {
+        "id": "C006",
+        "text": "| Stockholders’ equity | $415,265,000,000 | $325,084,000,000 | **StockholdersEquity** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 1150* |",
+        "facts": [
+          {
+            "file": "facts.json",
+            "concept": "equity",
+            "tag": "StockholdersEquity",
+            "value": 415265000000,
+            "prior_value": 325084000000,
+            "period_start": null,
+            "period_end": "2025-12-31",
+            "fiscal_year": 2025,
+            "accession": "0001652044-26-000018"
+          }
+        ]
+      },
+      {
+        "id": "C007",
+        "text": "| Current debt (short‑term portion of long‑term debt) | $1,996,000,000 | $999,000,000 | **LongTermDebtCurrent** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 1838 |",
+        "facts": [
+          {
+            "file": "facts.json",
+            "concept": "current_debt",
+            "tag": "LongTermDebtCurrent",
+            "value": 1996000000,
+            "prior_value": 999000000,
+            "period_start": null,
+            "period_end": "2025-12-31",
+            "fiscal_year": 2025,
+            "accession": "0001652044-26-000018"
+          }
+        ]
+      },
+      {
+        "id": "C008",
+        "text": "| Non‑current debt | $46,547,000,000 | $10,883,000,000 | **LongTermDebtNoncurrent** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 1399 |",
+        "facts": [
+          {
+            "file": "facts.json",
+            "concept": "long_term_debt",
+            "tag": "LongTermDebtNoncurrent",
+            "value": 46547000000,
+            "prior_value": 10883000000,
+            "period_start": null,
+            "period_end": "2025-12-31",
+            "fiscal_year": 2025,
+            "accession": "0001652044-26-000018"
+          }
+        ]
+      },
+      {
+        "id": "C009",
+        "text": "| Operating cash flow (net cash from operating activities) | $164,713,000,000 | $125,299,000,000 | **NetCashProvidedByUsedInOperatingActivities** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 826 |",
+        "facts": [
+          {
+            "file": "facts.json",
+            "concept": "cash_from_operations",
+            "tag": "NetCashProvidedByUsedInOperatingActivities",
+            "value": 164713000000,
+            "prior_value": 125299000000,
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
+            "fiscal_year": 2025,
+            "accession": "0001652044-26-000018"
+          }
+        ]
+      },
+      {
+        "id": "C010",
+        "text": "| Capital expenditures (Capex) | $91,447,000,000 | $52,535,000,000 | **PaymentsToAcquirePropertyPlantAndEquipment** | 2025‑12‑31 | `goog-20251231.htm`, accession **0001652044-26-000018**, line 1387 |",
+        "facts": [
+          {
+            "file": "facts.json",
+            "concept": "capex",
+            "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+            "value": 91447000000,
+            "prior_value": 52535000000,
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
+            "fiscal_year": 2025,
+            "accession": "0001652044-26-000018"
+          }
+        ]
+      },
+      {
+        "id": "C011",
+        "text": "- **Revenue growth** = `(latest revenue − prior revenue) / prior revenue`  \n  = `(402,836,000,000 − 350,018,000,000) / 350,018,000,000` = **15.0901 %**",
+        "facts": []
+      },
+      {
+        "id": "C012",
+        "text": "- **Operating margin** = `operating income / total revenue`  \n  = `129,039,000,000 / 402,836,000,000` = **32.0326 %**",
+        "facts": []
+      },
+      {
+        "id": "C013",
+        "text": "- **Return on average equity** = `net income / ((ending equity + beginning equity) / 2)`  \n  = `132,170,000,000 / ((415,265,000,000 + 325,084,000,000) / 2)` = **35.7048 %**",
+        "facts": []
+      },
+      {
+        "id": "C014",
+        "text": "- **Debt‑to‑equity** = `(current debt + non‑current debt) / stockholders’ equity`  \n  = `(1,996,000,000 + 46,547,000,000) / 415,265,000,000` = **11.6896 %**",
+        "facts": []
+      },
+      {
+        "id": "C015",
+        "text": "- **Free cash flow** = `cash from operations − capex`  \n  = `164,713,000,000 − 91,447,000,000` = **$73,266,000,000**",
+        "facts": []
+      },
+      {
+        "id": "C016",
+        "text": "| Total revenues (GAAP) | $127,577 million | **+25 %** vs. Q3 2025 | 8‑K Ex99.1, lines 27‑28 |",
+        "facts": []
+      },
+      {
+        "id": "C017",
+        "text": "| Diluted EPS (GAAP) | $2.12 | – | 8‑K Ex99.1, line 40 |",
+        "facts": []
+      },
+      {
+        "id": "C018",
+        "text": "| Operating income | $40,576 million | +30 % vs. Q3 2025 | 8‑K Ex99.1, line 32 |",
+        "facts": []
+      },
+      {
+        "id": "C019",
+        "text": "| Operating margin | **32 %** (reported) | – | 8‑K Ex99.1, line 12 |",
+        "facts": []
+      },
+      {
+        "id": "C020",
+        "text": "- Revenue: $331,839,000,000",
+        "facts": []
+      },
+      {
+        "id": "C021",
+        "text": "- Operating income: $155,237,000,000",
+        "facts": []
+      },
+      {
+        "id": "C022",
+        "text": "- **Operating margin** = **46.7808 %** (calculated as `155,237 / 331,839`)",
+        "facts": []
+      },
+      {
+        "id": "C023",
+        "text": "| **Bear** | 4.0 % | 10.0 % | 2.0 % | **$70.16** |",
+        "facts": []
+      },
+      {
+        "id": "C024",
+        "text": "| **Base** | 7.0 % | 9.0 % | 2.5 % | **$96.64** |",
+        "facts": []
+      },
+      {
+        "id": "C025",
+        "text": "| **Bull** | 10.0 % | 8.5 % | 3.0 % | **$127.81** |",
+        "facts": []
+      },
+      {
+        "id": "C026",
+        "text": "- **ROE (average equity)**: 35.70 % (as shown in the worksheet).",
+        "facts": []
+      },
+      {
+        "id": "C027",
+        "text": "- **Debt‑to‑equity**: 11.69 % (as shown in the worksheet).",
+        "facts": []
+      },
+      {
+        "id": "C028",
+        "text": "- **Allocation percentage**: 0.0 %",
+        "facts": []
+      },
+      {
+        "id": "C029",
+        "text": "- **Dollar purchase size**: $0.00",
+        "facts": []
+      },
+      {
+        "id": "C030",
+        "text": "Insight: ** Operating margin for FY 2025 was **32.03 %** (Operating income $129,039 M ÷ Total revenue $402,836 M) as shown in the 10‑K (`goog-20251231.htm`, accession **0001652044-26-000018**, line 650).",
+        "facts": []
+      },
+      {
+        "id": "C031",
+        "text": "- **Acquisitions:** Definitive agreements to acquire **Wiz** (cloud‑security platform, $32 bn) and **Intersect** (data‑center & energy infrastructure, $4.8 bn) are slated to close in 2026【10‑K_2026-02-05.txt, line 00664‑00666, accession 0001652044-26-000018】. These deals will deepen cloud security capabilities and expand infrastructure capacity.",
+        "facts": []
+      },
+      {
+        "id": "C032",
+        "text": "- **Power‑purchase agreement:** A 10‑year, $9.9 bn lease‑type agreement executed in Jan 2026 ties future electricity costs to a specific supplier, creating a long‑term operating dependency【10‑K_2026-02-05.txt, line 00558, accession 0001652044-26-000018】. Monitoring energy‑price volatility and contract compliance is advisable.",
+        "facts": []
+      },
+      {
+        "id": "C033",
+        "text": "Insight: Alphabet’s ongoing EU competition investigation and the associated €3.5 bn fine pose a regulatory risk that could compress margins and affect cash flow (10‑K_2026-02-05.txt, accession 0001652044-26-000018, lines 00666‑00667).",
+        "facts": []
+      }
+    ]
+  },
+  "expected_output": "One compact JSON object with an items array. Each item has id, mark, reason, and correction. Include every supplied ID exactly once and in the supplied order."
+}

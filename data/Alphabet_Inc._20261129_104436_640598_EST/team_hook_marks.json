@@ -1,0 +1,403 @@
+{
+  "report": "/private/tmp/aditi_msf_run/data/Alphabet_Inc._20261129_104436_640598_EST/verified_report.md",
+  "run_dir": "/private/tmp/aditi_msf_run/data/Alphabet_Inc._20261129_104436_640598_EST",
+  "claim_count": 22,
+  "passed": 2,
+  "refused": 21,
+  "marks": [
+    {
+      "id": "C001",
+      "mark": "refused",
+      "claim": "Alphabet‑level AI research “focuses on advanced research in AI and developing the frontier models that serve our businesses” (10‑K_2026-02-05.txt, line 00173, accession 0001652044-26-000018) and the company has “invested more than $200 billion in research and development in the last five years” (10‑K_2026-02-05.txt, line 00176, accession 0001652044-26-000018).",
+      "sources": [
+        {
+          "filename": "K_2026-02-05.txt",
+          "lines": [
+            173
+          ],
+          "valid": false,
+          "excerpts": []
+        },
+        {
+          "filename": "K_2026-02-05.txt",
+          "lines": [
+            176
+          ],
+          "valid": false,
+          "excerpts": []
+        }
+      ],
+      "facts": [],
+      "checks": [
+        "The cited line is not present in K_2026-02-05.txt.",
+        "The cited line is not present in K_2026-02-05.txt.",
+        "A quoted passage does not match the cited filing line after spacing and formatting normalization.",
+        "Cited line is missing or outside K_2026-02-05.txt.",
+        "Cited line is missing or outside K_2026-02-05.txt."
+      ]
+    },
+    {
+      "id": "C002",
+      "mark": "refused",
+      "claim": "Growth catalysts disclosed in the filing include: integration of Gemini into Search and the Gemini app (00199‑00184), expansion of Waymo’s autonomous ride‑hailing (00188), launch of new Pixel 10 series and Pixel Watch 4 devices (00101), and upcoming acquisitions of “Wiz … for $32.0 billion” and “Intersect … for $4.8 billion” (10‑K_2026-02-05.txt, lines 00664‑00666, accession 0001652044-26-000018). Capital spending is set to “significantly increase … our investment in technical infrastructure, including servers and network equipment, and data centers” (10‑K_2026-02-05.txt, line 00548, accession 0001652044-26-000018).",
+      "sources": [
+        {
+          "filename": "K_2026-02-05.txt",
+          "lines": [
+            664
+          ],
+          "valid": false,
+          "excerpts": []
+        },
+        {
+          "filename": "K_2026-02-05.txt",
+          "lines": [
+            548
+          ],
+          "valid": false,
+          "excerpts": []
+        }
+      ],
+      "facts": [],
+      "checks": [
+        "The cited line is not present in K_2026-02-05.txt.",
+        "The cited line is not present in K_2026-02-05.txt.",
+        "A quoted passage does not match the cited filing line after spacing and formatting normalization.",
+        "Cited line is missing or outside K_2026-02-05.txt.",
+        "Cited line is missing or outside K_2026-02-05.txt."
+      ]
+    },
+    {
+      "id": "C003",
+      "mark": "refused",
+      "claim": "- **Revenue growth** = \\((\\text{2025 revenue} - \\text{2024 revenue}) / \\text{2024 revenue}\\)  \n  = \\((402,836,000,000 - 350,018,000,000) / 350,018,000,000 = **15.0901 %**\\) – from Step 5 calculator.",
+      "sources": [],
+      "facts": [],
+      "checks": [
+        "No saved filing line or XBRL fact supports this claim.",
+        "No filing line or XBRL tag was found in this claim block.",
+        "Ratio definition is missing: prior."
+      ]
+    },
+    {
+      "id": "C004",
+      "mark": "refused",
+      "claim": "- **Operating margin** = \\(\\text{Operating income} / \\text{Total revenue}\\)  \n  = \\(129,039,000,000 / 402,836,000,000 = **32.0326 %**\\) – Step 5.",
+      "sources": [],
+      "facts": [],
+      "checks": [
+        "No saved filing line or XBRL fact supports this claim.",
+        "No filing line or XBRL tag was found in this claim block.",
+        "Ratio definition states its inputs and arithmetic."
+      ]
+    },
+    {
+      "id": "C005",
+      "mark": "refused",
+      "claim": "- **Return on average equity** = \\(\\text{Net income} / \\big((\\text{ending equity} + \\text{beginning equity})/2\\big)\\)  \n  = \\(132,170,000,000 / ((415,265,000,000 + 325,084,000,000)/2) = **35.7048 %**\\) – Step 5.",
+      "sources": [],
+      "facts": [],
+      "checks": [
+        "No saved filing line or XBRL fact supports this claim.",
+        "No filing line or XBRL tag was found in this claim block.",
+        "Ratio definition states its inputs and arithmetic."
+      ]
+    },
+    {
+      "id": "C006",
+      "mark": "refused",
+      "claim": "- **Debt‑to‑equity** = \\((\\text{Current debt} + \\text{Non‑current debt}) / \\text{Stockholders’ equity}\\)  \n  = \\((1,996,000,000 + 46,547,000,000) / 415,265,000,000 = **11.6896 %**\\) – Step 5.",
+      "sources": [],
+      "facts": [],
+      "checks": [
+        "No saved filing line or XBRL fact supports this claim.",
+        "No filing line or XBRL tag was found in this claim block."
+      ]
+    },
+    {
+      "id": "C007",
+      "mark": "passed",
+      "claim": "| Total revenues (as reported) | 102,346 | **127,577** | **+25 %** (line 9 of the release) |",
+      "sources": [
+        {
+          "filename": "10-K_2026-02-05.txt",
+          "lines": [
+            9
+          ],
+          "valid": true,
+          "excerpts": [
+            {
+              "line": 9,
+              "text": "☒ | ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 |"
+            }
+          ]
+        }
+      ],
+      "facts": [],
+      "checks": [
+        "The cited line number exists in 10-K_2026-02-05.txt."
+      ]
+    },
+    {
+      "id": "C008",
+      "mark": "refused",
+      "claim": "| Diluted net income per share | $2.87 | **$2.12** | – |",
+      "sources": [],
+      "facts": [],
+      "checks": [
+        "No saved filing line or XBRL fact supports this claim.",
+        "No filing line or XBRL tag was found in this claim block."
+      ]
+    },
+    {
+      "id": "C009",
+      "mark": "passed",
+      "claim": "| Operating income (GAAP) | 31,228 | 40,576 | +30 % (release line 12) |",
+      "sources": [
+        {
+          "filename": "10-K_2026-02-05.txt",
+          "lines": [
+            12
+          ],
+          "valid": true,
+          "excerpts": [
+            {
+              "line": 12,
+              "text": "☐ | TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 |"
+            }
+          ]
+        }
+      ],
+      "facts": [],
+      "checks": [
+        "The cited line number exists in 10-K_2026-02-05.txt."
+      ]
+    },
+    {
+      "id": "C010",
+      "mark": "refused",
+      "claim": "| Operating margin (GAAP) | 31 % | **32 %** (release line 12) |",
+      "sources": [
+        {
+          "filename": "unresolved",
+          "lines": [
+            12
+          ],
+          "valid": false,
+          "excerpts": []
+        }
+      ],
+      "facts": [],
+      "checks": [
+        "The cited line is not present in unresolved.",
+        "Cited line is missing or outside unresolved."
+      ]
+    },
+    {
+      "id": "C011",
+      "mark": "refused",
+      "claim": "| MSFT | 331,839,000,000 | 155,237,000,000 | **46.7808 %** | 2026‑06‑30 | 0001193125‑26‑323660 |",
+      "sources": [],
+      "facts": [],
+      "checks": [
+        "No saved filing line or XBRL fact supports this claim.",
+        "No filing line or XBRL tag was found in this claim block."
+      ]
+    },
+    {
+      "id": "C012",
+      "mark": "refused",
+      "claim": "| **Bear** | 4.0 % | 10.0 % | 2.0 % | **$70.16** |",
+      "sources": [],
+      "facts": [],
+      "checks": [
+        "No saved filing line or XBRL fact supports this claim.",
+        "No filing line or XBRL tag was found in this claim block."
+      ]
+    },
+    {
+      "id": "C013",
+      "mark": "refused",
+      "claim": "| **Base** | 7.0 % | 9.0 % | 2.5 % | **$96.64** |",
+      "sources": [],
+      "facts": [],
+      "checks": [
+        "No saved filing line or XBRL fact supports this claim.",
+        "No filing line or XBRL tag was found in this claim block."
+      ]
+    },
+    {
+      "id": "C014",
+      "mark": "refused",
+      "claim": "| **Bull** | 10.0 % | 8.5 % | 3.0 % | **$127.81** |",
+      "sources": [],
+      "facts": [],
+      "checks": [
+        "No saved filing line or XBRL fact supports this claim.",
+        "No filing line or XBRL tag was found in this claim block."
+      ]
+    },
+    {
+      "id": "C015",
+      "mark": "refused",
+      "claim": "*Owner‑cash‑flow definition:* Net income + Depreciation − Capex = $61,859,000,000 (see worksheet).",
+      "sources": [],
+      "facts": [],
+      "checks": [
+        "No saved filing line or XBRL fact supports this claim.",
+        "No filing line or XBRL tag was found in this claim block."
+      ]
+    },
+    {
+      "id": "C016",
+      "mark": "refused",
+      "claim": "- **Allocation %:** **0.0 %**",
+      "sources": [],
+      "facts": [],
+      "checks": [
+        "No saved filing line or XBRL fact supports this claim.",
+        "No filing line or XBRL tag was found in this claim block."
+      ]
+    },
+    {
+      "id": "C017",
+      "mark": "refused",
+      "claim": "- **Dollar purchase size:** **$0.00**",
+      "sources": [],
+      "facts": [],
+      "checks": [
+        "No saved filing line or XBRL fact supports this claim.",
+        "No filing line or XBRL tag was found in this claim block."
+      ]
+    },
+    {
+      "id": "C018",
+      "mark": "refused",
+      "claim": "Insight: ** Operating income rose to **$129,039 million** in FY 2025 (period end 2025‑12‑31), up from $112,390 million in FY 2024, as shown in the 10‑K (file 10‑K_2026‑02‑05.txt, accession **0001652044‑26‑000018**, line 650); this represents an **operating‑margin increase to 32.0 %** (operating income ÷ revenue).",
+      "sources": [
+        {
+          "filename": "05.txt",
+          "lines": [
+            650
+          ],
+          "valid": false,
+          "excerpts": []
+        }
+      ],
+      "facts": [],
+      "checks": [
+        "The cited line is not present in 05.txt.",
+        "Cited line is missing or outside 05.txt."
+      ]
+    },
+    {
+      "id": "C019",
+      "mark": "refused",
+      "claim": "- **Legal and settlement risk:** “General and administrative expenses … increased … largely driven by an increase in expenses related to legal and other matters of $6.2 billion, largely the result of the $3.5 billion EC fine” (10‑K_2026-02-05.txt, line 00666, accession 0001652044-26-000018).",
+      "sources": [
+        {
+          "filename": "K_2026-02-05.txt",
+          "lines": [
+            666
+          ],
+          "valid": false,
+          "excerpts": []
+        }
+      ],
+      "facts": [],
+      "checks": [
+        "The cited line is not present in K_2026-02-05.txt.",
+        "A quoted passage does not match the cited filing line after spacing and formatting normalization.",
+        "Cited line is missing or outside K_2026-02-05.txt."
+      ]
+    },
+    {
+      "id": "C020",
+      "mark": "refused",
+      "claim": "- **Purchase commitments:** “Total … commitments … $149.1 billion, of which $113.0 billion was short‑term, mostly related to technical infrastructure and inventory orders” (10‑K_2026-02-05.txt, line 00884, accession 0001652044-26-000018).",
+      "sources": [
+        {
+          "filename": "K_2026-02-05.txt",
+          "lines": [
+            884
+          ],
+          "valid": false,
+          "excerpts": []
+        }
+      ],
+      "facts": [],
+      "checks": [
+        "The cited line is not present in K_2026-02-05.txt.",
+        "A quoted passage does not match the cited filing line after spacing and formatting normalization.",
+        "Cited line is missing or outside K_2026-02-05.txt."
+      ]
+    },
+    {
+      "id": "C021",
+      "mark": "refused",
+      "claim": "Insight: ** Alphabet’s competitive edge hinges on its AI‑optimized infrastructure; any delay or cost escalation in deploying TPUs or GPUs could constrain both its advertising products and cloud services (10‑K_2026-02-05.txt, line 00182, accession 0001652044-26-000018).",
+      "sources": [
+        {
+          "filename": "K_2026-02-05.txt",
+          "lines": [
+            182
+          ],
+          "valid": false,
+          "excerpts": []
+        }
+      ],
+      "facts": [],
+      "checks": [
+        "The cited line is not present in K_2026-02-05.txt.",
+        "Cited line is missing or outside K_2026-02-05.txt."
+      ]
+    },
+    {
+      "id": "C022",
+      "mark": "refused",
+      "claim": "Insight: ** The filing discloses $149.1 B of total purchase commitments, with $113.0 B short‑term and largely tied to technical infrastructure and inventory orders (10‑K_2026‑02‑05.txt, accession 0001652044‑26‑000018, line 00884), highlighting the scale of capital outlays that could pressure cash flow if not matched by revenue growth.",
+      "sources": [
+        {
+          "filename": "05.txt",
+          "lines": [
+            884
+          ],
+          "valid": false,
+          "excerpts": []
+        }
+      ],
+      "facts": [],
+      "checks": [
+        "The cited line is not present in 05.txt.",
+        "Cited line is missing or outside 05.txt."
+      ]
+    }
+  ],
+  "verifier_marks": {
+    "mark": "refused",
+    "checks": [
+      "C001 is marked unsupported: Alphabet‑level AI research “focuses on advanced research in AI and developing the frontier models that serve our businesses” (10‑K_2026-02-05.txt, line 00173, accession 0001652044-",
+      "C002 is marked unsupported: Growth catalysts disclosed in the filing include: integration of Gemini into Search and the Gemini app (00199‑00184), expansion of Waymo’s autonomous ride‑hailing (00188), launch o",
+      "C003 is marked unsupported: - **Revenue growth** = \\((\\text{2025 revenue} - \\text{2024 revenue}) / \\text{2024 revenue}\\)  \n  = \\((402,836,000,000 - 350,018,000,000) / 350,018,000,000 = **15.0901 %**\\) – from ",
+      "C004 is marked unsupported: - **Operating margin** = \\(\\text{Operating income} / \\text{Total revenue}\\)  \n  = \\(129,039,000,000 / 402,836,000,000 = **32.0326 %**\\) – Step 5.",
+      "C005 is marked unsupported: - **Return on average equity** = \\(\\text{Net income} / \\big((\\text{ending equity} + \\text{beginning equity})/2\\big)\\)  \n  = \\(132,170,000,000 / ((415,265,000,000 + 325,084,000,000)",
+      "C006 is marked unsupported: - **Debt‑to‑equity** = \\((\\text{Current debt} + \\text{Non‑current debt}) / \\text{Stockholders’ equity}\\)  \n  = \\((1,996,000,000 + 46,547,000,000) / 415,265,000,000 = **11.6896 %**\\",
+      "C007 is marked unsupported: | Total revenues (as reported) | 102,346 | **127,577** | **+25 %** (line 9 of the release) |",
+      "C008 is marked unsupported: | Diluted net income per share | $2.87 | **$2.12** | – |",
+      "C009 is marked unsupported: | Operating income (GAAP) | 31,228 | 40,576 | +30 % (release line 12) |",
+      "C010 is marked unsupported: | Operating margin (GAAP) | 31 % | **32 %** (release line 12) |",
+      "C011 is marked unsupported: | MSFT | 331,839,000,000 | 155,237,000,000 | **46.7808 %** | 2026‑06‑30 | 0001193125‑26‑323660 |",
+      "C012 is marked unsupported: | **Bear** | 4.0 % | 10.0 % | 2.0 % | **$70.16** |",
+      "C013 is marked unsupported: | **Base** | 7.0 % | 9.0 % | 2.5 % | **$96.64** |",
+      "C014 is marked unsupported: | **Bull** | 10.0 % | 8.5 % | 3.0 % | **$127.81** |",
+      "C015 is marked unsupported: *Owner‑cash‑flow definition:* Net income + Depreciation − Capex = $61,859,000,000 (see worksheet).",
+      "C016 is marked unsupported: - **Allocation %:** **0.0 %**",
+      "C017 is marked unsupported: - **Dollar purchase size:** **$0.00**",
+      "C018 is marked unsupported: Insight: ** Operating income rose to **$129,039 million** in FY 2025 (period end 2025‑12‑31), up from $112,390 million in FY 2024, as shown in the 10‑K (file 10‑K_2026‑02‑05.txt, a",
+      "C019 is marked unsupported: - **Legal and settlement risk:** “General and administrative expenses … increased … largely driven by an increase in expenses related to legal and other matters of $6.2 billion, la",
+      "C020 is marked unsupported: - **Purchase commitments:** “Total … commitments … $149.1 billion, of which $113.0 billion was short‑term, mostly related to technical infrastructure and inventory orders” (10‑K_20",
+      "C021 is marked unsupported: Insight: ** Alphabet’s competitive edge hinges on its AI‑optimized infrastructure; any delay or cost escalation in deploying TPUs or GPUs could constrain both its advertising produ",
+      "C022 is marked unsupported: Insight: ** The filing discloses $149.1 B of total purchase commitments, with $113.0 B short‑term and largely tied to technical infrastructure and inventory orders (10‑K_2026‑02‑05"
+    ]
+  }
+}

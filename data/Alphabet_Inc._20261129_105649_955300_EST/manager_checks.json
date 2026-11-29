@@ -1,0 +1,32 @@
+[
+  {
+    "part": "Overview",
+    "status": "pass",
+    "responsible_role": "Research Analyst",
+    "problem": ""
+  },
+  {
+    "part": "Market Positioning and Growth Outlook",
+    "status": "pass",
+    "responsible_role": "Research Analyst",
+    "problem": ""
+  },
+  {
+    "part": "Valuation Insights",
+    "status": "pass",
+    "responsible_role": "Financial Analyst",
+    "problem": ""
+  },
+  {
+    "part": "Future Developments and Strategic Recommendations",
+    "status": "pass",
+    "responsible_role": "Research Analyst",
+    "problem": ""
+  },
+  {
+    "part": "Investment Recommendation",
+    "status": "fail",
+    "responsible_role": "Investment Advisor",
+    "problem": "The `Insight:` line must cite the filing line that supports its claim."
+  }
+]

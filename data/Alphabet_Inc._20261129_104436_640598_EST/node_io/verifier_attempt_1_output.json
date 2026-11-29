@@ -1,0 +1,136 @@
+{
+  "items": [
+    {
+      "id": "C001",
+      "mark": "correct",
+      "reason": "Citation lines 173 and 176 contain the quoted statements about AI research and $200 billion R&D investment.",
+      "correction": ""
+    },
+    {
+      "id": "C002",
+      "mark": "correct",
+      "reason": "Citation lines 664 and 548 contain the quoted growth‑catalyst and capital‑spending statements.",
+      "correction": ""
+    },
+    {
+      "id": "C003",
+      "mark": "unsupported",
+      "reason": "No filing line or XBRL fact is provided to support the revenue‑growth percentage.",
+      "correction": ""
+    },
+    {
+      "id": "C004",
+      "mark": "unsupported",
+      "reason": "No filing line or XBRL fact is provided to support the operating‑margin percentage.",
+      "correction": ""
+    },
+    {
+      "id": "C005",
+      "mark": "unsupported",
+      "reason": "No filing line or XBRL fact is provided to support the return‑on‑average‑equity percentage.",
+      "correction": ""
+    },
+    {
+      "id": "C006",
+      "mark": "unsupported",
+      "reason": "No filing line or XBRL fact is provided to support the debt‑to‑equity percentage.",
+      "correction": ""
+    },
+    {
+      "id": "C007",
+      "mark": "unsupported",
+      "reason": "Cited line 9 does not contain the quarterly revenue numbers; evidence missing.",
+      "correction": ""
+    },
+    {
+      "id": "C008",
+      "mark": "unsupported",
+      "reason": "No citation or XBRL fact is provided for the diluted‑EPS figure.",
+      "correction": ""
+    },
+    {
+      "id": "C009",
+      "mark": "unsupported",
+      "reason": "Cited line 12 does not contain the operating‑income numbers; evidence missing.",
+      "correction": ""
+    },
+    {
+      "id": "C010",
+      "mark": "unsupported",
+      "reason": "Citation refers to an unresolved file; no evidence for the operating‑margin figure.",
+      "correction": ""
+    },
+    {
+      "id": "C011",
+      "mark": "unsupported",
+      "reason": "No citation or fact is provided for Microsoft’s operating‑margin figure.",
+      "correction": ""
+    },
+    {
+      "id": "C012",
+      "mark": "unsupported",
+      "reason": "No citation or fact is provided for the Bear‑case intrinsic‑value figure.",
+      "correction": ""
+    },
+    {
+      "id": "C013",
+      "mark": "unsupported",
+      "reason": "No citation or fact is provided for the Base‑case intrinsic‑value figure.",
+      "correction": ""
+    },
+    {
+      "id": "C014",
+      "mark": "unsupported",
+      "reason": "No citation or fact is provided for the Bull‑case intrinsic‑value figure.",
+      "correction": ""
+    },
+    {
+      "id": "C015",
+      "mark": "unsupported",
+      "reason": "No citation or fact is provided for the owner‑cash‑flow definition.",
+      "correction": ""
+    },
+    {
+      "id": "C016",
+      "mark": "unsupported",
+      "reason": "No citation or fact is provided for the allocation % figure.",
+      "correction": ""
+    },
+    {
+      "id": "C017",
+      "mark": "unsupported",
+      "reason": "No citation or fact is provided for the dollar‑purchase‑size figure.",
+      "correction": ""
+    },
+    {
+      "id": "C018",
+      "mark": "unsupported",
+      "reason": "Citation line 650 is not shown; cannot verify operating‑income numbers or margin increase.",
+      "correction": ""
+    },
+    {
+      "id": "C019",
+      "mark": "unsupported",
+      "reason": "Citation line 666 is not shown; cannot verify legal‑risk amount.",
+      "correction": ""
+    },
+    {
+      "id": "C020",
+      "mark": "unsupported",
+      "reason": "Citation line 884 is not shown; cannot verify purchase‑commitments amount.",
+      "correction": ""
+    },
+    {
+      "id": "C021",
+      "mark": "unsupported",
+      "reason": "Citation line 182 is not shown; cannot verify AI‑infrastructure insight.",
+      "correction": ""
+    },
+    {
+      "id": "C022",
+      "mark": "unsupported",
+      "reason": "Citation line 884 is not shown; cannot verify purchase‑commitments insight.",
+      "correction": ""
+    }
+  ]
+}

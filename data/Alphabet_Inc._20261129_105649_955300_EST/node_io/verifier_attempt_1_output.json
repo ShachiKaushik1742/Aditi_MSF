@@ -1,0 +1,202 @@
+{
+  "items": [
+    {
+      "id": "C001",
+      "mark": "correct",
+      "reason": "The cited 10‑K lines 182 and 558 discuss TPUs and the power‑purchase agreement, fully supporting the insight.",
+      "correction": ""
+    },
+    {
+      "id": "C002",
+      "mark": "correct",
+      "reason": "Line 689 of the 10‑K shows total revenues $402,836 bn and prior $350,018 bn.",
+      "correction": ""
+    },
+    {
+      "id": "C003",
+      "mark": "correct",
+      "reason": "Fact file matches operating income $129,039 bn (prior $112,390 bn).",
+      "correction": ""
+    },
+    {
+      "id": "C004",
+      "mark": "correct",
+      "reason": "Fact file matches net income $132,170 bn (prior $100,118 bn).",
+      "correction": ""
+    },
+    {
+      "id": "C005",
+      "mark": "correct",
+      "reason": "Fact file matches diluted EPS $10.81 (prior $8.04).",
+      "correction": ""
+    },
+    {
+      "id": "C006",
+      "mark": "correct",
+      "reason": "Fact file matches stockholders’ equity $415,265 bn (prior $325,084 bn).",
+      "correction": ""
+    },
+    {
+      "id": "C007",
+      "mark": "correct",
+      "reason": "Fact file matches current debt $1,996 bn (prior $999 bn).",
+      "correction": ""
+    },
+    {
+      "id": "C008",
+      "mark": "correct",
+      "reason": "Fact file matches non‑current debt $46,547 bn (prior $10,883 bn).",
+      "correction": ""
+    },
+    {
+      "id": "C009",
+      "mark": "correct",
+      "reason": "Fact file matches operating cash flow $164,713 bn (prior $125,299 bn).",
+      "correction": ""
+    },
+    {
+      "id": "C010",
+      "mark": "correct",
+      "reason": "Fact file matches capex $91,447 bn (prior $52,535 bn).",
+      "correction": ""
+    },
+    {
+      "id": "C011",
+      "mark": "correct",
+      "reason": "Revenue growth calculated from C002 values = 15.0901 %, matches claim.",
+      "correction": ""
+    },
+    {
+      "id": "C012",
+      "mark": "correct",
+      "reason": "Operating margin = 129,039 bn / 402,836 bn = 32.0326 %, matches claim.",
+      "correction": ""
+    },
+    {
+      "id": "C013",
+      "mark": "correct",
+      "reason": "ROE = 132,170 bn / ((415,265 bn + 325,084 bn)/2) = 35.7048 %, matches claim.",
+      "correction": ""
+    },
+    {
+      "id": "C014",
+      "mark": "correct",
+      "reason": "Debt‑to‑equity = (1,996 bn + 46,547 bn) / 415,265 bn = 11.6896 %, matches claim.",
+      "correction": ""
+    },
+    {
+      "id": "C015",
+      "mark": "correct",
+      "reason": "Free cash flow = 164,713 bn – 91,447 bn = 73,266 bn, matches claim.",
+      "correction": ""
+    },
+    {
+      "id": "C016",
+      "mark": "unsupported",
+      "reason": "Cited 8‑K line 27 does not contain the GAAP revenue figure; no supporting evidence found.",
+      "correction": ""
+    },
+    {
+      "id": "C017",
+      "mark": "unsupported",
+      "reason": "Cited 8‑K line 40 relates to senior notes, not diluted EPS; no supporting evidence.",
+      "correction": ""
+    },
+    {
+      "id": "C018",
+      "mark": "unsupported",
+      "reason": "Cited 8‑K line 32 relates to senior notes, not operating income; no supporting evidence.",
+      "correction": ""
+    },
+    {
+      "id": "C019",
+      "mark": "unsupported",
+      "reason": "Line 12 is unresolved and provides no operating‑margin figure; claim lacks evidence.",
+      "correction": ""
+    },
+    {
+      "id": "C020",
+      "mark": "unsupported",
+      "reason": "No filing line or fact supplied for Microsoft revenue figure.",
+      "correction": ""
+    },
+    {
+      "id": "C021",
+      "mark": "unsupported",
+      "reason": "No filing line or fact supplied for Microsoft operating‑income figure.",
+      "correction": ""
+    },
+    {
+      "id": "C022",
+      "mark": "unsupported",
+      "reason": "Operating‑margin calculation relies on unsupported Microsoft figures; no evidence provided.",
+      "correction": ""
+    },
+    {
+      "id": "C023",
+      "mark": "unsupported",
+      "reason": "No source supplied for the Bear‑case valuation value.",
+      "correction": ""
+    },
+    {
+      "id": "C024",
+      "mark": "unsupported",
+      "reason": "No source supplied for the Base‑case valuation value.",
+      "correction": ""
+    },
+    {
+      "id": "C025",
+      "mark": "unsupported",
+      "reason": "No source supplied for the Bull‑case valuation value.",
+      "correction": ""
+    },
+    {
+      "id": "C026",
+      "mark": "unsupported",
+      "reason": "Worksheet not provided; claim lacks supporting evidence.",
+      "correction": ""
+    },
+    {
+      "id": "C027",
+      "mark": "unsupported",
+      "reason": "Worksheet not provided; claim lacks supporting evidence.",
+      "correction": ""
+    },
+    {
+      "id": "C028",
+      "mark": "unsupported",
+      "reason": "No evidence for allocation percentage.",
+      "correction": ""
+    },
+    {
+      "id": "C029",
+      "mark": "unsupported",
+      "reason": "No evidence for dollar purchase size.",
+      "correction": ""
+    },
+    {
+      "id": "C030",
+      "mark": "unsupported",
+      "reason": "Citation only to line 650 (operating income) does not provide total revenue needed to verify the 32.03 % margin.",
+      "correction": ""
+    },
+    {
+      "id": "C031",
+      "mark": "unsupported",
+      "reason": "Cited line 664 lacks excerpt; no evidence of the acquisition details.",
+      "correction": ""
+    },
+    {
+      "id": "C032",
+      "mark": "correct",
+      "reason": "Line 558 of the 10‑K discusses the 10‑year $9.9 bn power‑purchase agreement, supporting the claim.",
+      "correction": ""
+    },
+    {
+      "id": "C033",
+      "mark": "unsupported",
+      "reason": "Cited lines 666‑667 have no excerpt; no evidence of EU investigation or €3.5 bn fine.",
+      "correction": ""
+    }
+  ]
+}

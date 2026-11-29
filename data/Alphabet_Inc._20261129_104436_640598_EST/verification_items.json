@@ -1,0 +1,413 @@
+[
+  {
+    "id": "C001",
+    "text": "Alphabet‑level AI research “focuses on advanced research in AI and developing the frontier models that serve our businesses” (10‑K_2026-02-05.txt, line 00173, accession 0001652044-26-000018) and the company has “invested more than $200 billion in research and development in the last five years” (10‑K_2026-02-05.txt, line 00176, accession 0001652044-26-000018).",
+    "code_mark": "unsupported",
+    "code_checks": [
+      "The cited line is not present in K_2026-02-05.txt.",
+      "The cited line is not present in K_2026-02-05.txt.",
+      "A quoted passage does not match the cited filing line after spacing and formatting normalization."
+    ],
+    "correction": "",
+    "sources": [
+      {
+        "filename": "K_2026-02-05.txt",
+        "lines": [
+          173
+        ],
+        "valid": false,
+        "excerpts": []
+      },
+      {
+        "filename": "K_2026-02-05.txt",
+        "lines": [
+          176
+        ],
+        "valid": false,
+        "excerpts": []
+      }
+    ],
+    "facts": [],
+    "arithmetic_check": "No explicit arithmetic expression.",
+    "ratio_definition_check": "No ratio arithmetic is stated in this claim."
+  },
+  {
+    "id": "C002",
+    "text": "Growth catalysts disclosed in the filing include: integration of Gemini into Search and the Gemini app (00199‑00184), expansion of Waymo’s autonomous ride‑hailing (00188), launch of new Pixel 10 series and Pixel Watch 4 devices (00101), and upcoming acquisitions of “Wiz … for $32.0 billion” and “Intersect … for $4.8 billion” (10‑K_2026-02-05.txt, lines 00664‑00666, accession 0001652044-26-000018). Capital spending is set to “significantly increase … our investment in technical infrastructure, including servers and network equipment, and data centers” (10‑K_2026-02-05.txt, line 00548, accession 0001652044-26-000018).",
+    "code_mark": "unsupported",
+    "code_checks": [
+      "The cited line is not present in K_2026-02-05.txt.",
+      "The cited line is not present in K_2026-02-05.txt.",
+      "A quoted passage does not match the cited filing line after spacing and formatting normalization."
+    ],
+    "correction": "",
+    "sources": [
+      {
+        "filename": "K_2026-02-05.txt",
+        "lines": [
+          664
+        ],
+        "valid": false,
+        "excerpts": []
+      },
+      {
+        "filename": "K_2026-02-05.txt",
+        "lines": [
+          548
+        ],
+        "valid": false,
+        "excerpts": []
+      }
+    ],
+    "facts": [],
+    "arithmetic_check": "No explicit arithmetic expression.",
+    "ratio_definition_check": "No ratio arithmetic is stated in this claim."
+  },
+  {
+    "id": "C003",
+    "text": "- **Revenue growth** = \\((\\text{2025 revenue} - \\text{2024 revenue}) / \\text{2024 revenue}\\)  \n  = \\((402,836,000,000 - 350,018,000,000) / 350,018,000,000 = **15.0901 %**\\) – from Step 5 calculator.",
+    "code_mark": "unsupported",
+    "code_checks": [
+      "No filing line or XBRL tag was found in this claim block.",
+      "Ratio definition is missing: prior."
+    ],
+    "correction": "",
+    "sources": [],
+    "facts": [],
+    "arithmetic_check": "Could not safely recalculate the expression: unexpected character after line continuation character (<unknown>, line 1)",
+    "ratio_definition_check": "Ratio definition is missing: prior."
+  },
+  {
+    "id": "C004",
+    "text": "- **Operating margin** = \\(\\text{Operating income} / \\text{Total revenue}\\)  \n  = \\(129,039,000,000 / 402,836,000,000 = **32.0326 %**\\) – Step 5.",
+    "code_mark": "unsupported",
+    "code_checks": [
+      "No filing line or XBRL tag was found in this claim block.",
+      "Ratio definition states its inputs and arithmetic."
+    ],
+    "correction": "",
+    "sources": [],
+    "facts": [],
+    "arithmetic_check": "Could not safely recalculate the expression: unexpected character after line continuation character (<unknown>, line 1)",
+    "ratio_definition_check": "Ratio definition states its inputs and arithmetic."
+  },
+  {
+    "id": "C005",
+    "text": "- **Return on average equity** = \\(\\text{Net income} / \\big((\\text{ending equity} + \\text{beginning equity})/2\\big)\\)  \n  = \\(132,170,000,000 / ((415,265,000,000 + 325,084,000,000)/2) = **35.7048 %**\\) – Step 5.",
+    "code_mark": "unsupported",
+    "code_checks": [
+      "No filing line or XBRL tag was found in this claim block.",
+      "Ratio definition states its inputs and arithmetic."
+    ],
+    "correction": "",
+    "sources": [],
+    "facts": [],
+    "arithmetic_check": "Could not safely recalculate the expression: unexpected character after line continuation character (<unknown>, line 1)",
+    "ratio_definition_check": "Ratio definition states its inputs and arithmetic."
+  },
+  {
+    "id": "C006",
+    "text": "- **Debt‑to‑equity** = \\((\\text{Current debt} + \\text{Non‑current debt}) / \\text{Stockholders’ equity}\\)  \n  = \\((1,996,000,000 + 46,547,000,000) / 415,265,000,000 = **11.6896 %**\\) – Step 5.",
+    "code_mark": "unsupported",
+    "code_checks": [
+      "No filing line or XBRL tag was found in this claim block."
+    ],
+    "correction": "",
+    "sources": [],
+    "facts": [],
+    "arithmetic_check": "Could not safely recalculate the expression: unexpected character after line continuation character (<unknown>, line 1)",
+    "ratio_definition_check": "No named ratio definition in this claim."
+  },
+  {
+    "id": "C007",
+    "text": "| Total revenues (as reported) | 102,346 | **127,577** | **+25 %** (line 9 of the release) |",
+    "code_mark": null,
+    "code_checks": [
+      "The cited line number exists in 10-K_2026-02-05.txt."
+    ],
+    "correction": "",
+    "sources": [
+      {
+        "filename": "10-K_2026-02-05.txt",
+        "lines": [
+          9
+        ],
+        "valid": true,
+        "excerpts": [
+          {
+            "line": 9,
+            "text": "☒ | ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 |"
+          }
+        ]
+      }
+    ],
+    "facts": [],
+    "arithmetic_check": "No explicit arithmetic expression.",
+    "ratio_definition_check": "No ratio arithmetic is stated in this claim."
+  },
+  {
+    "id": "C008",
+    "text": "| Diluted net income per share | $2.87 | **$2.12** | – |",
+    "code_mark": "unsupported",
+    "code_checks": [
+      "No filing line or XBRL tag was found in this claim block."
+    ],
+    "correction": "",
+    "sources": [],
+    "facts": [],
+    "arithmetic_check": "No explicit arithmetic expression.",
+    "ratio_definition_check": "No ratio arithmetic is stated in this claim."
+  },
+  {
+    "id": "C009",
+    "text": "| Operating income (GAAP) | 31,228 | 40,576 | +30 % (release line 12) |",
+    "code_mark": null,
+    "code_checks": [
+      "The cited line number exists in 10-K_2026-02-05.txt."
+    ],
+    "correction": "",
+    "sources": [
+      {
+        "filename": "10-K_2026-02-05.txt",
+        "lines": [
+          12
+        ],
+        "valid": true,
+        "excerpts": [
+          {
+            "line": 12,
+            "text": "☐ | TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 |"
+          }
+        ]
+      }
+    ],
+    "facts": [],
+    "arithmetic_check": "No explicit arithmetic expression.",
+    "ratio_definition_check": "No ratio arithmetic is stated in this claim."
+  },
+  {
+    "id": "C010",
+    "text": "| Operating margin (GAAP) | 31 % | **32 %** (release line 12) |",
+    "code_mark": "unsupported",
+    "code_checks": [
+      "The cited line is not present in unresolved."
+    ],
+    "correction": "",
+    "sources": [
+      {
+        "filename": "unresolved",
+        "lines": [
+          12
+        ],
+        "valid": false,
+        "excerpts": []
+      }
+    ],
+    "facts": [],
+    "arithmetic_check": "No explicit arithmetic expression.",
+    "ratio_definition_check": "No ratio arithmetic is stated in this claim."
+  },
+  {
+    "id": "C011",
+    "text": "| MSFT | 331,839,000,000 | 155,237,000,000 | **46.7808 %** | 2026‑06‑30 | 0001193125‑26‑323660 |",
+    "code_mark": "unsupported",
+    "code_checks": [
+      "No filing line or XBRL tag was found in this claim block."
+    ],
+    "correction": "",
+    "sources": [],
+    "facts": [],
+    "arithmetic_check": "No explicit arithmetic expression.",
+    "ratio_definition_check": "No ratio arithmetic is stated in this claim."
+  },
+  {
+    "id": "C012",
+    "text": "| **Bear** | 4.0 % | 10.0 % | 2.0 % | **$70.16** |",
+    "code_mark": "unsupported",
+    "code_checks": [
+      "No filing line or XBRL tag was found in this claim block."
+    ],
+    "correction": "",
+    "sources": [],
+    "facts": [],
+    "arithmetic_check": "No explicit arithmetic expression.",
+    "ratio_definition_check": "No ratio arithmetic is stated in this claim."
+  },
+  {
+    "id": "C013",
+    "text": "| **Base** | 7.0 % | 9.0 % | 2.5 % | **$96.64** |",
+    "code_mark": "unsupported",
+    "code_checks": [
+      "No filing line or XBRL tag was found in this claim block."
+    ],
+    "correction": "",
+    "sources": [],
+    "facts": [],
+    "arithmetic_check": "No explicit arithmetic expression.",
+    "ratio_definition_check": "No ratio arithmetic is stated in this claim."
+  },
+  {
+    "id": "C014",
+    "text": "| **Bull** | 10.0 % | 8.5 % | 3.0 % | **$127.81** |",
+    "code_mark": "unsupported",
+    "code_checks": [
+      "No filing line or XBRL tag was found in this claim block."
+    ],
+    "correction": "",
+    "sources": [],
+    "facts": [],
+    "arithmetic_check": "No explicit arithmetic expression.",
+    "ratio_definition_check": "No ratio arithmetic is stated in this claim."
+  },
+  {
+    "id": "C015",
+    "text": "*Owner‑cash‑flow definition:* Net income + Depreciation − Capex = $61,859,000,000 (see worksheet).",
+    "code_mark": "unsupported",
+    "code_checks": [
+      "No filing line or XBRL tag was found in this claim block."
+    ],
+    "correction": "",
+    "sources": [],
+    "facts": [],
+    "arithmetic_check": "Could not safely recalculate the expression: invalid character '‑' (U+2011) (<unknown>, line 1)",
+    "ratio_definition_check": "No named ratio definition in this claim."
+  },
+  {
+    "id": "C016",
+    "text": "- **Allocation %:** **0.0 %**",
+    "code_mark": "unsupported",
+    "code_checks": [
+      "No filing line or XBRL tag was found in this claim block."
+    ],
+    "correction": "",
+    "sources": [],
+    "facts": [],
+    "arithmetic_check": "No explicit arithmetic expression.",
+    "ratio_definition_check": "No ratio arithmetic is stated in this claim."
+  },
+  {
+    "id": "C017",
+    "text": "- **Dollar purchase size:** **$0.00**",
+    "code_mark": "unsupported",
+    "code_checks": [
+      "No filing line or XBRL tag was found in this claim block."
+    ],
+    "correction": "",
+    "sources": [],
+    "facts": [],
+    "arithmetic_check": "No explicit arithmetic expression.",
+    "ratio_definition_check": "No ratio arithmetic is stated in this claim."
+  },
+  {
+    "id": "C018",
+    "text": "Insight: ** Operating income rose to **$129,039 million** in FY 2025 (period end 2025‑12‑31), up from $112,390 million in FY 2024, as shown in the 10‑K (file 10‑K_2026‑02‑05.txt, accession **0001652044‑26‑000018**, line 650); this represents an **operating‑margin increase to 32.0 %** (operating income ÷ revenue).",
+    "code_mark": "unsupported",
+    "code_checks": [
+      "The cited line is not present in 05.txt."
+    ],
+    "correction": "",
+    "sources": [
+      {
+        "filename": "05.txt",
+        "lines": [
+          650
+        ],
+        "valid": false,
+        "excerpts": []
+      }
+    ],
+    "facts": [],
+    "arithmetic_check": "No explicit arithmetic expression.",
+    "ratio_definition_check": "No ratio arithmetic is stated in this claim."
+  },
+  {
+    "id": "C019",
+    "text": "- **Legal and settlement risk:** “General and administrative expenses … increased … largely driven by an increase in expenses related to legal and other matters of $6.2 billion, largely the result of the $3.5 billion EC fine” (10‑K_2026-02-05.txt, line 00666, accession 0001652044-26-000018).",
+    "code_mark": "unsupported",
+    "code_checks": [
+      "The cited line is not present in K_2026-02-05.txt.",
+      "A quoted passage does not match the cited filing line after spacing and formatting normalization."
+    ],
+    "correction": "",
+    "sources": [
+      {
+        "filename": "K_2026-02-05.txt",
+        "lines": [
+          666
+        ],
+        "valid": false,
+        "excerpts": []
+      }
+    ],
+    "facts": [],
+    "arithmetic_check": "No explicit arithmetic expression.",
+    "ratio_definition_check": "No ratio arithmetic is stated in this claim."
+  },
+  {
+    "id": "C020",
+    "text": "- **Purchase commitments:** “Total … commitments … $149.1 billion, of which $113.0 billion was short‑term, mostly related to technical infrastructure and inventory orders” (10‑K_2026-02-05.txt, line 00884, accession 0001652044-26-000018).",
+    "code_mark": "unsupported",
+    "code_checks": [
+      "The cited line is not present in K_2026-02-05.txt.",
+      "A quoted passage does not match the cited filing line after spacing and formatting normalization."
+    ],
+    "correction": "",
+    "sources": [
+      {
+        "filename": "K_2026-02-05.txt",
+        "lines": [
+          884
+        ],
+        "valid": false,
+        "excerpts": []
+      }
+    ],
+    "facts": [],
+    "arithmetic_check": "No explicit arithmetic expression.",
+    "ratio_definition_check": "No ratio arithmetic is stated in this claim."
+  },
+  {
+    "id": "C021",
+    "text": "Insight: ** Alphabet’s competitive edge hinges on its AI‑optimized infrastructure; any delay or cost escalation in deploying TPUs or GPUs could constrain both its advertising products and cloud services (10‑K_2026-02-05.txt, line 00182, accession 0001652044-26-000018).",
+    "code_mark": "unsupported",
+    "code_checks": [
+      "The cited line is not present in K_2026-02-05.txt."
+    ],
+    "correction": "",
+    "sources": [
+      {
+        "filename": "K_2026-02-05.txt",
+        "lines": [
+          182
+        ],
+        "valid": false,
+        "excerpts": []
+      }
+    ],
+    "facts": [],
+    "arithmetic_check": "No explicit arithmetic expression.",
+    "ratio_definition_check": "No ratio arithmetic is stated in this claim."
+  },
+  {
+    "id": "C022",
+    "text": "Insight: ** The filing discloses $149.1 B of total purchase commitments, with $113.0 B short‑term and largely tied to technical infrastructure and inventory orders (10‑K_2026‑02‑05.txt, accession 0001652044‑26‑000018, line 00884), highlighting the scale of capital outlays that could pressure cash flow if not matched by revenue growth.",
+    "code_mark": "unsupported",
+    "code_checks": [
+      "The cited line is not present in 05.txt."
+    ],
+    "correction": "",
+    "sources": [
+      {
+        "filename": "05.txt",
+        "lines": [
+          884
+        ],
+        "valid": false,
+        "excerpts": []
+      }
+    ],
+    "facts": [],
+    "arithmetic_check": "No explicit arithmetic expression.",
+    "ratio_definition_check": "No ratio arithmetic is stated in this claim."
+  }
+]
