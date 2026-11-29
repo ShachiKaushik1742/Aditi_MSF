@@ -89,6 +89,23 @@ def check_verifier_marks(run_dir: Path) -> dict[str, Any]:
     }
 
 
+def attach_quality_gates(
+    result: dict[str, Any],
+    worksheet_result: dict[str, Any] | None = None,
+    verifier_result: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Attach auxiliary gate results without changing report-claim counts."""
+    if worksheet_result is not None:
+        result["worksheet"] = worksheet_result
+    if verifier_result is not None:
+        result["verifier_marks"] = verifier_result
+    refused = bool(result.get("refused", 0))
+    refused = refused or (worksheet_result is not None and worksheet_result.get("mark") == "refused")
+    refused = refused or (verifier_result is not None and verifier_result.get("mark") == "refused")
+    result["overall_status"] = "refused" if refused else "passed"
+    return result
+
+
 def check_worksheet(run_dir: Path) -> dict[str, Any]:
     """Recompute worksheet inputs and valuation from saved facts and policy."""
     calc_path = run_dir / "worksheet_calculations.json"
@@ -210,24 +227,18 @@ def main() -> int:
         parser.error(f"Report does not exist: {report_path}")
     result = check_report(report_path, run_dir)
     worksheet_result = check_worksheet(run_dir) if (run_dir / "worksheet_output.md").exists() else None
-    if worksheet_result:
-        result["worksheet"] = worksheet_result
-        if worksheet_result["mark"] == "refused":
-            result["refused"] += 1
     verifier_result = check_verifier_marks(run_dir)
-    result["verifier_marks"] = verifier_result
-    if verifier_result["mark"] == "refused":
-        result["refused"] += 1
+    result = attach_quality_gates(result, worksheet_result, verifier_result)
     marks_path = run_dir / "evidence_hook_marks.json"
     marks_path.write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"Evidence hook: {result['passed']} passed; {result['refused']} refused")
+    print(f"Evidence hook claims: {result['passed']} passed; {result['refused']} refused; overall {result['overall_status']}")
     print(f"Saved marks: {marks_path}")
     for row in result["marks"]:
         if row["mark"] == "refused":
             first_line = row["claim"].splitlines()[0]
             reason = "; ".join(row["checks"])
             print(f"refused: {row['id']}: {first_line} — {reason}")
-    return 1 if result["refused"] else 0
+    return 1 if result["overall_status"] == "refused" else 0
 
 
 if __name__ == "__main__":

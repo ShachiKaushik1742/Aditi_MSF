@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from evidence_hook import check_report
+from evidence_hook import attach_quality_gates, check_report
 
 
 class EvidenceHookTests(unittest.TestCase):
@@ -58,6 +58,30 @@ class EvidenceHookTests(unittest.TestCase):
         report.write_text("Filings read: none\n\nRevenue was $100 million.\n", encoding="utf-8")
         result = check_report(report, self.run_dir)
         self.assertEqual(result["refused"], 1)
+
+    def test_quality_gates_do_not_change_claim_counts(self):
+        report = self.check("100")
+        result = attach_quality_gates(
+            report,
+            {"mark": "passed"},
+            {"mark": "refused", "checks": ["One verifier mark is unsupported."]},
+        )
+        self.assertEqual(result["claim_count"], 1)
+        self.assertEqual(result["passed"], 1)
+        self.assertEqual(result["refused"], 0)
+        self.assertEqual(result["overall_status"], "refused")
+
+    def test_failed_worksheet_gate_does_not_add_a_claim_refusal(self):
+        report = self.check("100")
+        result = attach_quality_gates(report, {"mark": "refused"}, {"mark": "passed"})
+        self.assertEqual(result["claim_count"], len(result["marks"]))
+        self.assertEqual(result["passed"] + result["refused"], result["claim_count"])
+        self.assertEqual(result["overall_status"], "refused")
+
+    def test_claim_count_equals_individual_report_marks(self):
+        result = self.check("101")
+        self.assertEqual(result["claim_count"], len(result["marks"]))
+        self.assertEqual(result["passed"] + result["refused"], result["claim_count"])
 
 
 if __name__ == "__main__":

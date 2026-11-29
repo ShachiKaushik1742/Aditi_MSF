@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import math
+import re
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -33,7 +35,11 @@ LABEL_HINTS = {
     "current_debt": ("current portion",),
     "long_term_debt": ("long-term debt", "long term debt"),
     "cash_from_operations": ("net cash provided by operating activities",),
-    "capex": ("purchases of property and equipment", "additions to property and equipment"),
+    "capex": (
+        "purchases of property and equipment",
+        "purchases related to property and equipment",
+        "additions to property and equipment",
+    ),
     "depreciation": ("depreciation of property and equipment", "depreciation"),
     "diluted_shares": ("number of shares used in per share computation", "diluted shares"),
 }
@@ -59,7 +65,15 @@ def _number_tokens(fact: dict[str, Any]) -> tuple[str, ...]:
     if fact.get("unit") == "USD/shares":
         return (f"{value:,.2f}",)
     million = abs(value) / 1_000_000
-    return (f"{million:,.0f}", f"{int(abs(value)):,}")
+    tokens = [f"{million:,.0f}", f"{int(abs(value)):,}"]
+    # Some 10-K notes disclose depreciation in rounded billions rather than
+    # the exact USD value used by XBRL (for example, $8.7 billion).
+    if fact.get("unit") == "USD":
+        billion = abs(value) / 1_000_000_000
+        rounded_billion = round(billion, 1)
+        if math.isclose(billion, rounded_billion, rel_tol=0, abs_tol=0.05):
+            tokens.append(f"{rounded_billion:.1f} billion")
+    return tuple(tokens)
 
 
 def find_fact_line(lines: list[str], concept: str, fact: dict[str, Any]) -> int:
@@ -69,7 +83,8 @@ def find_fact_line(lines: list[str], concept: str, fact: dict[str, Any]) -> int:
     best: tuple[int, int] | None = None
     for index, line in enumerate(lines, 1):
         lower = line.lower()
-        token_hits = sum(token in line for token in tokens)
+        normalized = re.sub(r"\s+", " ", line).strip().lower()
+        token_hits = sum(re.sub(r"\s+", " ", token).strip().lower() in normalized for token in tokens)
         if not token_hits:
             continue
         hint_hits = sum(hint in lower for hint in hints)
@@ -92,7 +107,7 @@ def _fact_claim(
     period = str(fact["end"])
     return (
         f"{label}: {_display_value(fact)}; tag `{fact['tag']}`; period end {period}; "
-        f"Form 10-K accession {accession}."
+        f"Form 10-K accession {accession}; {filename}, line {line}."
     )
 
 
@@ -118,20 +133,20 @@ def _ratio_claims(
     return [
         f"Revenue growth is current-year revenue minus prior-year revenue, divided by prior-year revenue: "
         f"({int(revenue)} - {int(prior_revenue)}) / {int(prior_revenue)} = {growth:.4%}. "
-        f"Tag `Revenues`; period end {period}; {filename}, line {lines['total_revenue']}; accession {accession}.",
+        f"Tag `{facts['total_revenue']['tag']}`; period end {period}; {filename}, line {lines['total_revenue']}; accession {accession}.",
         f"Operating margin is operating income divided by revenue: {int(operating)} / {int(revenue)} = {margin:.4%}. "
-        f"Tags `OperatingIncomeLoss` and `Revenues`; period end {period}; {filename}, lines "
+        f"Tags `{facts['operating_income']['tag']}` and `{facts['total_revenue']['tag']}`; period end {period}; {filename}, lines "
         f"{lines['operating_income']} and {lines['total_revenue']}; accession {accession}.",
         f"Return on average equity is net income divided by average beginning and ending equity: "
         f"{int(income)} / (({int(equity)} + {int(prior_equity)}) / 2) = {roe:.4%}. "
-        f"Tags `NetIncomeLoss` and `StockholdersEquity`; period end {period}; {filename}, lines "
+        f"Tags `{facts['net_income']['tag']}` and `{facts['equity']['tag']}`; period end {period}; {filename}, lines "
         f"{lines['net_income']} and {lines['equity']}; accession {accession}.",
         f"Debt to equity is current plus noncurrent long-term debt divided by ending equity: "
         f"({int(current_debt)} + {int(long_debt)}) / {int(equity)} = {debt_equity:.4%}. "
-        f"Tags `LongTermDebtCurrent`, `LongTermDebtNoncurrent`, and `StockholdersEquity`; period end {period}; "
+        f"Tags `{facts['current_debt']['tag']}`, `{facts['long_term_debt']['tag']}`, and `{facts['equity']['tag']}`; period end {period}; "
         f"{filename}, lines {lines['current_debt']}, {lines['long_term_debt']}, and {lines['equity']}; accession {accession}.",
         f"Free cash flow is cash from operations minus capital spending: {int(cfo)} - {int(capex)} = {int(free_cash_flow)}. "
-        f"Tags `NetCashProvidedByUsedInOperatingActivities` and `PaymentsToAcquirePropertyPlantAndEquipment`; "
+        f"Tags `{facts['cash_from_operations']['tag']}` and `{facts['capex']['tag']}`; "
         f"period end {period}; {filename}, lines {lines['cash_from_operations']} and {lines['capex']}; accession {accession}.",
     ]
 
