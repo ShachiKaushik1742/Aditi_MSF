@@ -17,6 +17,23 @@ class SourceReportTests(unittest.TestCase):
         fact = {"val": 1_996_000_000, "unit": "USD"}
         self.assertEqual(source_report._display_value(fact), "$1,996 million")
 
+    def test_diluted_shares_display_exact_base_unit_value(self) -> None:
+        fact = {"val": 14_720_306_000, "unit": "shares"}
+        self.assertEqual(source_report._display_value(fact), "14,720,306,000 shares")
+
+    def test_diluted_shares_source_claim_keeps_exact_value(self) -> None:
+        fact = {
+            "val": 14_720_306_000,
+            "unit": "shares",
+            "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+            "end": "2026-09-26",
+        }
+        claim = source_report._fact_claim(
+            "diluted_shares", "Diluted shares", fact, "10-K.txt", 123, "0001"
+        )
+        self.assertIn("14,720,306,000 shares", claim)
+        self.assertNotIn("14,720 million shares", claim)
+
     def test_current_debt_line_can_use_value_when_label_is_separate(self) -> None:
         lines = ["Current portion of long-term debt", "| ( 999 ) | ( 1,996 ) |"]
         fact = {"val": 1_996_000_000, "unit": "USD"}
