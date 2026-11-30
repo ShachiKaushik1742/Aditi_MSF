@@ -56,7 +56,9 @@ def _display_value(fact: dict[str, Any]) -> str:
     if unit == "USD/shares":
         return f"${value:,.2f} per share"
     if unit == "shares":
-        return f"{value / 1_000_000:,.0f} million shares"
+        # A rounded display in millions can differ materially from the XBRL
+        # base-unit fact and fail exact verification. Keep share counts exact.
+        return f"{value:,.0f} shares"
     return f"${value / 1_000_000:,.0f} million"
 
 
