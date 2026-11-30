@@ -76,9 +76,26 @@ was prepared, so the result below is not an independent audit of those files.
 | Verifier result | Shachi reported that claim `C012` (diluted shares) was marked wrong. The report stated `14,720 million shares`; saved facts state `14,720,306,000 shares`. |
 | Worksheet hook | Passed, as reported by Shachi. |
 | Final evidence hook | Refused 1 of 14 claims, as reported by Shachi. The saved hook file was not available for review. |
-| Team hook | Shachi's message reports 17 refusals. The claim marks and reasons still need review from the saved team-hook file. |
+| Team hook | Shachi reports that 17 claims were refused. Each refusal has the recorded generic reason that no saved filing line or XBRL fact supports the claim. She reports that the marks have no source entries. The following source map identifies files needed for assessment; it does not establish that a claim is correct. |
 | Overall result | **Failed; not verified.** Keep the report and marks unchanged. This attempt does not pass the ready check. |
 
 Shachi must add the exact run time, report path, clone commit, command, node order,
 help status, and saved Verifier and hook results from the run folder. Do not
 edit the report, facts, filings, or marks to make the run pass.
+
+### Team-hook refusal source map, reported by Shachi
+
+The saved hook marks record these 17 refusals with no source entries, according
+to Shachi's review. These are files to inspect. This map does not verify the
+claims or make them pass.
+
+| Claim IDs | Reason recorded | Saved files needed to assess |
+|---|---|---|
+| C001 | No saved filing line or XBRL fact supports the bundled quarter results and management statement. | `8-K_Ex99.1_2026-11-02.txt`; `10-K_2026-11-03.txt`; `10-Q_2026-07-31.txt` for quarter cash-flow comparison; `filings.json` |
+| C002 | No source was attached for quarter results, operating cash flow, interest-rate sensitivity, or FX VaR. | `8-K_Ex99.1_2026-11-02.txt`; `10-K_2026-11-03.txt`; `10-Q_2026-07-31.txt`; `facts.json`; `filings.json` |
+| C003 | No source was attached for the foreign-exchange insight. | `10-K_2026-11-03.txt`; `10-Q_2026-07-31.txt`; `filings.json` |
+| C013–C017 | No source was attached for the ratio calculations. | `facts.json`; `10-K_2026-11-03.txt`; `step_output.txt` for printed inputs and calculations |
+| C018–C021 | No source was attached for quarterly revenue, growth, diluted EPS, or the quarter-end/filing note. | `8-K_Ex99.1_2026-11-02.txt`; `filings.json` |
+| C022–C024 | No source was attached for valuation scenario assumptions and per-share results. These are worksheet outputs, not filing facts. | `worksheet_output.md`; `worksheet_calculations.json`; `config/valuation_worksheet_inputs.md`; `facts.json` |
+| C025 | No source was attached for the decision-screen result. | `market_data.json`; `worksheet_calculations.json`; `worksheet_output.md`; `config/worksheet_policy.json` |
+| C027 | No source was attached, and the cited filename and accession are malformed. | `10-K_2026-11-03.txt`; `filings.json`; `role_outputs.json` for the original citation |
