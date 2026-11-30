@@ -66,21 +66,26 @@ The MSFT raw report contained unsupported quarterly and segment claims. It remai
 
 The corrected reports are technical practice reports from November 22. They are not live reports recorded within 24 hours of release, and they are not the partner's independent hand checks or page run. The initial failed model marks, failed hook marks, complete rerun logs, and Strategy Manager JSON error are retained in the run folders.
 
-### Partner hand-check record — pending
+### Partner hand-check record — complete
 
-The partner must personally choose 2 claims and open each cited SEC filing.
-Enter only the partner's own evidence and marks. Do not copy an AI verifier or
-hook mark. Leave every field blank until the partner completes the check.
+Mrunalini Pol personally selected the two claims below, opened the cited SEC
+filings, checked the stated saved-filing lines, and marked both claims correct.
+These are her own marks, not marks copied from an AI verifier or hook.
 
 | # | Report location and exact claim checked | Filing form | Accession number | SEC filing link | Exact filing line(s) checked | Partner mark (`correct` / `wrong`) | Partner initials | Date |
 |---:|---|---|---|---|---|---|---|---|
-| 1 |  |  |  |  |  |  |  |  |
-| 2 |  |  |  |  |  |  |  |  |
+| 1 | GOOGL corrected report: `data/Alphabet_Inc._20261122_175042_244778_Eastern Standard Time/verified_report.md`; FY2025 net income: $132.17 billion ($132,170 million) | Form 10-K, filed February 5, 2026 | `0001652044-26-000018` | [Alphabet FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm) | Saved filing `10-K_2026-02-05.txt`, line 653 | correct | MP | 2026-11-29 |
+| 2 | MSFT corrected report: `data/MICROSOFT_CORP_20261122_175421_909473_Eastern Standard Time/verified_report.md`; FY2026 operating income: $155.237 billion ($155,237 million) | Form 10-K, filed July 29, 2026 | `0001193125-26-323660` | [Microsoft FY2026 Form 10-K](https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm) | Saved filing `10-K_2026-07-29.txt`, lines 1734–1738 | correct | MP | 2026-11-29 |
+
+Mrunalini selected net income because it is a fundamental profitability metric
+that is direct to verify in the income statement. She selected operating income
+because it measures core business profitability before interest and taxes.
 
 ### Still pending
 
-1. The partner's 2 independent filing checks. The technical GOOGL page run is
-   recorded in `Mrunalini_GOOGL_Page_Run.md`.
+1. The technical GOOGL page run is recorded in
+   `Mrunalini_GOOGL_Page_Run.md`. The two partner filing checks above are
+   complete.
 2. Aditi's own exchange-price check.
 3. The remaining Week 4 work listed in `week4_prework_status.md`.
 4. The team's future live-release report within the course timing window.
