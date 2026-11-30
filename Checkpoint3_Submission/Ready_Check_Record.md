@@ -72,7 +72,7 @@ help. Earlier attempts above remain unchanged.
 |---|---|
 | Runner | Mrunalini Pol. Mrunalini did not write the README; repository history attributes the README to Aditi Nahane. |
 | Assistance | **Yes.** The AI created the fresh clone and virtual environment, installed packages, ran the model-access check, selected MSFT after COST lacked a required depreciation fact, operated the page through Streamlit AppTest, diagnosed the evidence defects, prepared the code fix, and repeated the run. |
-| Fresh clone and code | Fresh clone from `https://github.com/mrunalinipol/Aditi_MSF.git`, branch `mrunalini/ready-check-evidence-fixes`, commit `fed3f3f180a4e4c7fa7f7685e0d236aac8d231f9`. This branch is proposed to the shared repository in PR #12. It is not the shared `main` branch until the team reviews and merges it. |
+| Fresh clone and code | Fresh clone from `https://github.com/mrunalinipol/Aditi_MSF.git`, branch `mrunalini/ready-check-evidence-fixes`, commit `fed3f3f180a4e4c7fa7f7685e0d236aac8d231f9`. Its changes were merged into shared `main` through PR #12 at merge commit `6f0ceea470f9c605c53f1f80bf4e64cff4f6c7b3`. |
 | Date, time, and time zone | Run metadata: `2026-11-29T20:05:10-05:00` (EST). |
 | Company and ticker | Microsoft Corporation (`MSFT`), no peers. |
 | Setup commands | `python3.13 -m venv .venv`; `.venv/bin/python -m pip install -r requirements.txt`; `.venv/bin/python -m unittest discover -s tests -v`. All 49 tests passed. |
@@ -88,7 +88,7 @@ help. Earlier attempts above remain unchanged.
 | Offline replay | `.venv/bin/python desk_pipeline.py --replay data/MICROSOFT_CORP_20261129_200504_938602_EST`; 13 passed, 0 refused, overall `passed`. |
 | Filing-time condition | The earnings 8-K Accepted time was `2026-10-28T16:04:44-04:00`. This 2026-11-29 run is outside 24 hours and is **not** a live-release report. |
 | Code correction used | The number matcher no longer accepts `9.2 billion` as a suffix inside `19.2 billion`. The MSFT current-debt claim now cites saved 10-K line 5128, which contains `9,227`. The final report also separates the failed original Strategy Manager report from the verified deterministic correction. |
-| Review status | Code and tests are in PR #12: `https://github.com/anahane-24/Aditi_MSF/pull/12`. The PR is open for team review and is not merged. |
+| Review status | PR #12 (`https://github.com/anahane-24/Aditi_MSF/pull/12`) was merged into shared `main` at `6f0ceea470f9c605c53f1f80bf4e64cff4f6c7b3`. This AI-assisted practice remains separate from the qualifying unaided ready check. |
 
 ## Mrunalini confirmation
 
