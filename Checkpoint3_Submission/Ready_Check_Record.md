@@ -83,6 +83,11 @@ Shachi must add the exact run time, report path, clone commit, command, node ord
 help status, and saved Verifier and hook results from the run folder. Do not
 edit the report, facts, filings, or marks to make the run pass.
 
+After this failed attempt, PR #10 was merged to `main` at commit
+`e896e005e992a58db0d3654e14c35eb9457694c3`. The merge does not change this
+saved run or its marks. The ready check remains pending. A new attempt must use
+a fresh clone of the updated repository and follow the README.
+
 ### Team-hook refusal source map, reported by Shachi
 
 The saved hook marks record these 17 refusals with no source entries, according
