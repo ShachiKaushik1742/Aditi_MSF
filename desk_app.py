@@ -270,7 +270,11 @@ def build_financial_context(
             "date": args.price_date,
             "source": args.price_source,
         },
-        "instruction": "Use only these facts. Do not calculate. The values in calculator output were calculated by code.",
+        "instruction": (
+            "Use only these facts. Do not calculate. The values in calculator output were calculated by code. "
+            "Transcribe share counts as the full integer base-unit value with comma separators. "
+            "Do not round share counts or convert them to millions."
+        ),
     }
 
 
