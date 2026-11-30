@@ -90,6 +90,10 @@ help. Earlier attempts above remain unchanged.
 | Code correction used | The number matcher no longer accepts `9.2 billion` as a suffix inside `19.2 billion`. The MSFT current-debt claim now cites saved 10-K line 5128, which contains `9,227`. The final report also separates the failed original Strategy Manager report from the verified deterministic correction. |
 | Review status | Code and tests are in PR #12: `https://github.com/anahane-24/Aditi_MSF/pull/12`. The PR is open for team review and is not merged. |
 
-Mrunalini must personally review this record and add her own confirmation or
-initials if the course requires a personal attestation. The AI did not add a
-signature.
+## Mrunalini confirmation
+
+I, Mrunalini Pol, authorized the AI assistant to add this confirmation for me.
+I confirm that the AI-assisted practice details above accurately record the
+run and its assistance. I understand that this is not an unaided ready check.
+
+Runner initials: MP  Date: 2026-11-29
