@@ -1346,6 +1346,7 @@ def render_verified_report(
     rows: list[dict[str, str]],
     status: str,
     manager_checks: list[dict[str, str]] | None = None,
+    source_correction: bool = False,
 ) -> str:
     lines = report.splitlines()
     first = lines[0] if lines else "Filings read: source list unavailable"
@@ -1363,11 +1364,19 @@ def render_verified_report(
         if str(item.get("status", "")).lower() not in {"pass", "passed", "ok"}
     ]
     if manager_failures:
-        table.extend([
-            "Strategy Manager status: FAILED — report remains unverified.",
-            "Failed parts: " + ", ".join(manager_failures),
-            "",
-        ])
+        if source_correction:
+            table.extend([
+                "Original Strategy Manager status: FAILED — the original model report remains unverified.",
+                "Source-backed correction status: this table verifies the deterministic correction below.",
+                "Original failed parts: " + ", ".join(manager_failures),
+                "",
+            ])
+        else:
+            table.extend([
+                "Strategy Manager status: FAILED — report remains unverified.",
+                "Failed parts: " + ", ".join(manager_failures),
+                "",
+            ])
     elif manager_checks:
         table.extend(["Strategy Manager status: all required parts passed.", ""])
     table.extend([
@@ -1505,7 +1514,10 @@ def run_verifier(state: TeamState) -> dict[str, Any]:
         status = f"model unavailable: {type(exc).__name__}: {exc}"
         save_node_event(run_dir, "Verifier", attempt, payload, {"error": repr(exc)})
     rows = mark_rows(evidence, model_result)
-    verified_report = render_verified_report(report, rows, status, manager_checks)
+    source_correction = report_path.name.startswith("source_corrected_")
+    verified_report = render_verified_report(
+        report, rows, status, manager_checks, source_correction=source_correction
+    )
     verified_path = run_dir / "verified_report.md"
     verified_path.write_text(verified_report, encoding="utf-8")
     save_json(run_dir / "verification_items.json", evidence)
