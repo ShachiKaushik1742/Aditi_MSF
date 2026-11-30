@@ -60,3 +60,36 @@ merged. The earlier NVDA, AAPL, and MSFT attempts above remain unchanged.
 The run folder and its source evidence were preserved. This attempt does not
 complete the ready check: the run failed before a report or hook results were
 produced, and setup/run assistance was needed.
+
+## AI-assisted practice — Mrunalini, MSFT (2026-11-29)
+
+This entry records an AI-assisted practice run after the professor allowed
+AI-assisted practice. It does not replace an unaided qualifying ready check if
+the current grading rule still requires the runner to use the README without
+help. Earlier attempts above remain unchanged.
+
+| Field | Record |
+|---|---|
+| Runner | Mrunalini Pol. Mrunalini did not write the README; repository history attributes the README to Aditi Nahane. |
+| Assistance | **Yes.** The AI created the fresh clone and virtual environment, installed packages, ran the model-access check, selected MSFT after COST lacked a required depreciation fact, operated the page through Streamlit AppTest, diagnosed the evidence defects, prepared the code fix, and repeated the run. |
+| Fresh clone and code | Fresh clone from `https://github.com/mrunalinipol/Aditi_MSF.git`, branch `mrunalini/ready-check-evidence-fixes`, commit `fed3f3f180a4e4c7fa7f7685e0d236aac8d231f9`. This branch is proposed to the shared repository in PR #12. It is not the shared `main` branch until the team reviews and merges it. |
+| Date, time, and time zone | Run metadata: `2026-11-29T20:05:10-05:00` (EST). |
+| Company and ticker | Microsoft Corporation (`MSFT`), no peers. |
+| Setup commands | `python3.13 -m venv .venv`; `.venv/bin/python -m pip install -r requirements.txt`; `.venv/bin/python -m unittest discover -s tests -v`. All 49 tests passed. |
+| Model-access check | `MODEL='qwen3-coder:latest' .venv/bin/python check_model_access.py`; result: the configured model was visible to the private API key. Credentials remained outside the clone and were not printed or committed. |
+| Page operation | Streamlit AppTest loaded `desk_ui.py`, entered `MSFT`, left peer/start-date/filed-time fields blank, clicked **Run agent team**, and returned `Agent team finished.` The exact automation command used a temporary script outside the repository: `MODEL='qwen3-coder:latest' .venv/bin/python /private/tmp/run_aditi_practice_apptest.py`. |
+| Node order | Steps 1–7 → Research Analyst → Financial Analyst → Investment Advisor → Strategy Manager → retry loop and final compile → Verifier → agent-report evidence hook → Worksheet → Worksheet hook → Verifier on joined report → Final evidence hook → deterministic source-backed correction → Verifier on correction → Final evidence hook. |
+| Run folder | `data/MICROSOFT_CORP_20261129_200504_938602_EST/` in the fresh practice clone. Generated run folders remain untracked and must not be committed. |
+| Original model report | **Refused and preserved.** `team_hook_marks.json` records 6 passed claims and 10 refused claims; its verifier gate is refused. The original Strategy Manager report is not verified. |
+| Source-backed final report | `data/MICROSOFT_CORP_20261129_200504_938602_EST/desk_final_report.md`. The report states that the original model report failed and that the verifier table applies to the deterministic source-backed correction. |
+| Final Verifier | `verification_marks.json`: 13 of 13 claims marked `correct`. |
+| Worksheet hook | `worksheet_hook_marks.json`: `passed`; the saved inputs, sources, and arithmetic match the saved facts. Market price was unavailable, so the decision remained `review required`; no price was invented. |
+| Final evidence hook | `final_hook_marks.json`: 13 passed, 0 refused, overall `passed`; worksheet gate `passed`; verifier-marks gate `passed`. |
+| Offline replay | `.venv/bin/python desk_pipeline.py --replay data/MICROSOFT_CORP_20261129_200504_938602_EST`; 13 passed, 0 refused, overall `passed`. |
+| Filing-time condition | The earnings 8-K Accepted time was `2026-10-28T16:04:44-04:00`. This 2026-11-29 run is outside 24 hours and is **not** a live-release report. |
+| Code correction used | The number matcher no longer accepts `9.2 billion` as a suffix inside `19.2 billion`. The MSFT current-debt claim now cites saved 10-K line 5128, which contains `9,227`. The final report also separates the failed original Strategy Manager report from the verified deterministic correction. |
+| Review status | Code and tests are in PR #12: `https://github.com/anahane-24/Aditi_MSF/pull/12`. The PR is open for team review and is not merged. |
+
+Mrunalini must personally review this record and add her own confirmation or
+initials if the course requires a personal attestation. The AI did not add a
+signature.
