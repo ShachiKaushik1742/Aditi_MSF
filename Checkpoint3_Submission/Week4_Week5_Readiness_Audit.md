@@ -1,6 +1,6 @@
 # Week 4 and Week 5 Readiness Audit
 
-**Checked:** 2026-11-23
+**Checked:** 2026-11-29
 **Team:** Three Checks ? Aditi Nahane, Shachi, and Mrunalini
 **Scope:** Labs 06?09 and Checkpoint 3 preparation.
 
@@ -12,7 +12,7 @@
 | Lab 07 ? Your investor | **Partial** | The team-authored persona and valuation inputs now match the course owner-cash-flow formula, three DCF cases, Margin of Safety rule, and $10,000,000 portfolio. Worksheet source and arithmetic checks pass on GOOGL and MSFT. The hand-written reading responses and future live report remain open. |
 | Lab 08 ? One desk | **Technical page run passed** | `desk_pipeline.py`, `desk_ui.py`, screen mode, timing output, and offline replay exist. The successful Aditi-based GOOGL page run is recorded in `Mrunalini_GOOGL_Page_Run.md`. |
 | Lab 09 ? Prove it together | **Technical report and GOOGL page checks pass; partner filing checks pending** | Original agent reports remain preserved and failed their hooks. Separate source-corrected reports are saved in the November 22 GOOGL and MSFT runs. A later GOOGL page run is saved locally as `data/Alphabet_Inc._20261124_151701_064742_EST`; its final hook records 14 passed and 0 refused, and its worksheet hook passed. The correction does not erase the raw failure or count as a partner hand-check. `GOOGL` is confirmed. |
-| Checkpoint 3 proposal | **Prepared locally; not submitted** | `Checkpoint3_Team_Proposal.md` records the team, members, design, joins, ownership, roles, and live-record status. Brightspace upload remains for Aditi. |
+| Checkpoint 3 proposal | **Complete as a proposal; not submitted** | `Checkpoint3_Team_Proposal.md` records the team, members, design, joins, ownership, roles, and truthful live-record status. The AI-assisted MSFT practice is recorded without claiming an unaided ready-check pass. Brightspace upload remains for Aditi. |
 | GitHub issue / pull request / merge | **Optional** | The course says this workflow is optional. |
 
 ## November 22 run record
@@ -39,7 +39,7 @@ The persona, valuation specification, policy, and worksheet agree on owner cash 
 3. The technical GOOGL page run passed and is recorded in `Mrunalini_GOOGL_Page_Run.md`.
 4. Aditi must check one close against an exchange source herself if the instructor requires a student demonstration. The saved LSEG close is not Aditi's own hand check.
 5. Week 4 prework remains open in `week4_prework_status.md`: read and write the two chapter responses; record one spinoff and one non-spinoff Form 10 example from EDGAR; read the agent skills and hooks pages; and before Session 7 complete the seeker run, cutoff question, live-release choice and team-owned Thursday build.
-6. The team must first complete the company, primary-runner, and backup-runner fields in `Live_Release_Decision_Status.md`, then record its first eligible live-release report within 24 hours of a filing. The November 22 GOOGL and MSFT runs are not live reports.
+6. The team selected CRM and DOCU and recorded primary and backup runners in `Live_Release_Decision_Status.md`. The assigned runner must still record the first eligible live-release report within 24 hours of its filing. The November 22 GOOGL and MSFT runs and the November 29 MSFT practice are not live reports.
 7. Aditi must upload the required Markdown page to Brightspace. No Brightspace submission was made.
 
 ## Course references

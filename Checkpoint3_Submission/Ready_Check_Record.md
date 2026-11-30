@@ -60,3 +60,84 @@ merged. The earlier NVDA, AAPL, and MSFT attempts above remain unchanged.
 The run folder and its source evidence were preserved. This attempt does not
 complete the ready check: the run failed before a report or hook results were
 produced, and setup/run assistance was needed.
+
+## AI-assisted practice — Mrunalini, MSFT (2026-11-29)
+
+This entry records an AI-assisted practice run after the professor allowed
+AI-assisted practice. It does not replace an unaided qualifying ready check if
+the current grading rule still requires the runner to use the README without
+help. Earlier attempts above remain unchanged.
+
+| Field | Record |
+|---|---|
+| Runner | Mrunalini Pol. Mrunalini did not write the README; repository history attributes the README to Aditi Nahane. |
+| Assistance | **Yes.** The AI created the fresh clone and virtual environment, installed packages, ran the model-access check, selected MSFT after COST lacked a required depreciation fact, operated the page through Streamlit AppTest, diagnosed the evidence defects, prepared the code fix, and repeated the run. |
+| Fresh clone and code | Fresh clone from `https://github.com/mrunalinipol/Aditi_MSF.git`, branch `mrunalini/ready-check-evidence-fixes`, commit `fed3f3f180a4e4c7fa7f7685e0d236aac8d231f9`. This branch is proposed to the shared repository in PR #12. It is not the shared `main` branch until the team reviews and merges it. |
+| Date, time, and time zone | Run metadata: `2026-11-29T20:05:10-05:00` (EST). |
+| Company and ticker | Microsoft Corporation (`MSFT`), no peers. |
+| Setup commands | `python3.13 -m venv .venv`; `.venv/bin/python -m pip install -r requirements.txt`; `.venv/bin/python -m unittest discover -s tests -v`. All 49 tests passed. |
+| Model-access check | `MODEL='qwen3-coder:latest' .venv/bin/python check_model_access.py`; result: the configured model was visible to the private API key. Credentials remained outside the clone and were not printed or committed. |
+| Page operation | Streamlit AppTest loaded `desk_ui.py`, entered `MSFT`, left peer/start-date/filed-time fields blank, clicked **Run agent team**, and returned `Agent team finished.` The exact automation command used a temporary script outside the repository: `MODEL='qwen3-coder:latest' .venv/bin/python /private/tmp/run_aditi_practice_apptest.py`. |
+| Node order | Steps 1–7 → Research Analyst → Financial Analyst → Investment Advisor → Strategy Manager → retry loop and final compile → Verifier → agent-report evidence hook → Worksheet → Worksheet hook → Verifier on joined report → Final evidence hook → deterministic source-backed correction → Verifier on correction → Final evidence hook. |
+| Run folder | `data/MICROSOFT_CORP_20261129_200504_938602_EST/` in the fresh practice clone. Generated run folders remain untracked and must not be committed. |
+| Original model report | **Refused and preserved.** `team_hook_marks.json` records 6 passed claims and 10 refused claims; its verifier gate is refused. The original Strategy Manager report is not verified. |
+| Source-backed final report | `data/MICROSOFT_CORP_20261129_200504_938602_EST/desk_final_report.md`. The report states that the original model report failed and that the verifier table applies to the deterministic source-backed correction. |
+| Final Verifier | `verification_marks.json`: 13 of 13 claims marked `correct`. |
+| Worksheet hook | `worksheet_hook_marks.json`: `passed`; the saved inputs, sources, and arithmetic match the saved facts. Market price was unavailable, so the decision remained `review required`; no price was invented. |
+| Final evidence hook | `final_hook_marks.json`: 13 passed, 0 refused, overall `passed`; worksheet gate `passed`; verifier-marks gate `passed`. |
+| Offline replay | `.venv/bin/python desk_pipeline.py --replay data/MICROSOFT_CORP_20261129_200504_938602_EST`; 13 passed, 0 refused, overall `passed`. |
+| Filing-time condition | The earnings 8-K Accepted time was `2026-10-28T16:04:44-04:00`. This 2026-11-29 run is outside 24 hours and is **not** a live-release report. |
+| Code correction used | The number matcher no longer accepts `9.2 billion` as a suffix inside `19.2 billion`. The MSFT current-debt claim now cites saved 10-K line 5128, which contains `9,227`. The final report also separates the failed original Strategy Manager report from the verified deterministic correction. |
+| Review status | Code and tests are in PR #12: `https://github.com/anahane-24/Aditi_MSF/pull/12`. The PR is open for team review and is not merged. |
+
+## Mrunalini confirmation
+
+I, Mrunalini Pol, authorized the AI assistant to add this confirmation for me.
+I confirm that the AI-assisted practice details above accurately record the
+run and its assistance. I understand that this is not an unaided ready check.
+
+Runner initials: MP  Date: 2026-11-29
+
+## Reported follow-up page attempt — AAPL (details pending)
+
+Shachi later reported another AAPL page attempt. This entry records only the
+details in her message. It does not replace the earlier attempts or their
+evidence. The run folder and saved marks were not available when this entry
+was prepared, so the result below is not an independent audit of those files.
+
+| Field | Record |
+|---|---|
+| Runner and ticker | Shachi reported an AAPL page retry. |
+| Run date and time, clone commit, and run-folder path | Not provided in the message; Shachi must add these from the saved run record. |
+| Fresh clone and help needed | Not confirmed for this attempt. Do not count it as an independent README ready check until Shachi confirms both from her run evidence. |
+| Verifier result | Shachi reported that claim `C012` (diluted shares) was marked wrong. The report stated `14,720 million shares`; saved facts state `14,720,306,000 shares`. |
+| Worksheet hook | Passed, as reported by Shachi. |
+| Final evidence hook | Refused 1 of 14 claims, as reported by Shachi. The saved hook file was not available for review. |
+| Team hook | Shachi reports that 17 claims were refused. Each refusal has the recorded generic reason that no saved filing line or XBRL fact supports the claim. She reports that the marks have no source entries. The following source map identifies files needed for assessment; it does not establish that a claim is correct. |
+| Overall result | **Failed; not verified.** Keep the report and marks unchanged. This attempt does not pass the ready check. |
+
+Shachi must add the exact run time, report path, clone commit, command, node order,
+help status, and saved Verifier and hook results from the run folder. Do not
+edit the report, facts, filings, or marks to make the run pass.
+
+After this failed attempt, PR #10 was merged to `main` at commit
+`e896e005e992a58db0d3654e14c35eb9457694c3`. The merge does not change this
+saved run or its marks. The ready check remains pending. A new attempt must use
+a fresh clone of the updated repository and follow the README.
+
+### Team-hook refusal source map, reported by Shachi
+
+The saved hook marks record these 17 refusals with no source entries, according
+to Shachi's review. These are files to inspect. This map does not verify the
+claims or make them pass.
+
+| Claim IDs | Reason recorded | Saved files needed to assess |
+|---|---|---|
+| C001 | No saved filing line or XBRL fact supports the bundled quarter results and management statement. | `8-K_Ex99.1_2026-11-02.txt`; `10-K_2026-11-03.txt`; `10-Q_2026-07-31.txt` for quarter cash-flow comparison; `filings.json` |
+| C002 | No source was attached for quarter results, operating cash flow, interest-rate sensitivity, or FX VaR. | `8-K_Ex99.1_2026-11-02.txt`; `10-K_2026-11-03.txt`; `10-Q_2026-07-31.txt`; `facts.json`; `filings.json` |
+| C003 | No source was attached for the foreign-exchange insight. | `10-K_2026-11-03.txt`; `10-Q_2026-07-31.txt`; `filings.json` |
+| C013–C017 | No source was attached for the ratio calculations. | `facts.json`; `10-K_2026-11-03.txt`; `step_output.txt` for printed inputs and calculations |
+| C018–C021 | No source was attached for quarterly revenue, growth, diluted EPS, or the quarter-end/filing note. | `8-K_Ex99.1_2026-11-02.txt`; `filings.json` |
+| C022–C024 | No source was attached for valuation scenario assumptions and per-share results. These are worksheet outputs, not filing facts. | `worksheet_output.md`; `worksheet_calculations.json`; `config/valuation_worksheet_inputs.md`; `facts.json` |
+| C025 | No source was attached for the decision-screen result. | `market_data.json`; `worksheet_calculations.json`; `worksheet_output.md`; `config/worksheet_policy.json` |
+| C027 | No source was attached, and the cited filename and accession are malformed. | `10-K_2026-11-03.txt`; `filings.json`; `role_outputs.json` for the original citation |

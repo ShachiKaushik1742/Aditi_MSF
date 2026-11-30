@@ -63,5 +63,24 @@ The team has now reconciled the persona, valuation specification, policy, and wo
 
 Still open: your own exchange-price check; the two hand-found EDGAR examples; the required reading response lines; reading the skills and hooks pages; the remaining pre-Session-7 choices and cutoff record; the partner's two manual filing checks; and a future live report within 24 hours of filing. `GOOGL` is confirmed, and the successful technical page run is recorded in `Checkpoint3_Submission/Mrunalini_GOOGL_Page_Run.md`.
 
+## Update — 2026-11-29
+
+- The team plan reports that Aditi personally matched the COST close of
+  $896.48 for September 24, 2026 to Nasdaq. Keep Aditi's own demonstration or
+  source capture if the instructor asks for it; this status file does not
+  recreate or sign that personal check.
+- `week4_reading_and_edgar_examples.md` contains the recorded reading and
+  EDGAR-example notes. The team must preserve the student's own authorship for
+  any item that the course required to be written by hand.
+- The team selected CRM and DOCU and assigned primary and backup runners in
+  `Checkpoint3_Submission/Live_Release_Decision_Status.md`.
+- Mrunalini completed and signed an AI-assisted MSFT practice record. Its
+  deterministic correction passed 13 of 13 final claims, the worksheet hook,
+  the final evidence hook, and offline replay. The record says assistance was
+  used and does not claim an unaided ready-check pass.
+- Still open because it requires another person's action or a future filing:
+  the partner's two personal SEC checks, an unaided README-only ready check,
+  and the CRM or DOCU live run within 24 hours of EDGAR Accepted time.
+
 
 The partner hand checks, Aditi's own price check, and future live report are not completed by the corrected practice reports or the later technical page run. See `Checkpoint3_Submission/Week4_Week5_Readiness_Audit.md` and `Checkpoint3_Submission/Lab09_GOOGL_MSFT_Comparison.md` for run paths and marks.

@@ -78,6 +78,14 @@ def _number_tokens(fact: dict[str, Any]) -> tuple[str, ...]:
     return tuple(tokens)
 
 
+def _contains_number_token(line: str, token: str) -> bool:
+    """Match a printed number without accepting a suffix of a larger number."""
+    normalized_line = re.sub(r"\s+", " ", line).strip().lower()
+    normalized_token = re.sub(r"\s+", " ", token).strip().lower()
+    pattern = rf"(?<![\d.]){re.escape(normalized_token)}(?!\d)"
+    return re.search(pattern, normalized_line) is not None
+
+
 def find_fact_line(lines: list[str], concept: str, fact: dict[str, Any]) -> int:
     """Return the strongest saved 10-K line for one fact."""
     tokens = _number_tokens(fact)
@@ -85,8 +93,7 @@ def find_fact_line(lines: list[str], concept: str, fact: dict[str, Any]) -> int:
     best: tuple[int, int] | None = None
     for index, line in enumerate(lines, 1):
         lower = line.lower()
-        normalized = re.sub(r"\s+", " ", line).strip().lower()
-        token_hits = sum(re.sub(r"\s+", " ", token).strip().lower() in normalized for token in tokens)
+        token_hits = sum(_contains_number_token(line, token) for token in tokens)
         if not token_hits:
             continue
         hint_hits = sum(hint in lower for hint in hints)

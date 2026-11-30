@@ -105,6 +105,20 @@ class ManagerFallbackTests(unittest.TestCase):
         self.assertIn("report remains unverified", verified)
         self.assertIn("Market Positioning and Growth Outlook", verified)
 
+    def test_source_correction_scopes_original_manager_failure(self):
+        report = "Filings read: 10-K\nRun time: now\n\n## Overview\nSource-backed text."
+        verified = agent_team.render_verified_report(
+            report,
+            [],
+            "complete",
+            [{"part": "Overview", "status": "fail"}],
+            source_correction=True,
+        )
+
+        self.assertIn("the original model report remains unverified", verified)
+        self.assertIn("this table verifies the deterministic correction", verified)
+        self.assertNotIn("Strategy Manager status: FAILED — report remains unverified", verified)
+
     def test_exact_fact_evidence_controls_model_scale_error(self):
         items = [{
             "id": "C001",

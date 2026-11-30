@@ -51,6 +51,14 @@ class SourceReportTests(unittest.TestCase):
         fact = {"val": 1_996_000_000, "unit": "USD"}
         self.assertEqual(source_report.find_fact_line(lines, "current_debt", fact), 2)
 
+    def test_number_token_does_not_match_suffix_of_larger_number(self) -> None:
+        lines = [
+            "Revenue increased $19.2 billion.",
+            "Current portion of long-term debt was $9.2 billion.",
+        ]
+        fact = {"val": 9_227_000_000, "unit": "USD"}
+        self.assertEqual(source_report.find_fact_line(lines, "current_debt", fact), 2)
+
     def test_depreciation_matches_rounded_billions_in_saved_filing_text(self) -> None:
         cases = [
             ("Depreciation expense on property, plant and equipment was $ 8.7 billion, $ 8.0 billion and $ 8.2 billion during 2026, 2025 and 2024, respectively.", 8_700_000_000),
