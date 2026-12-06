@@ -1,6 +1,6 @@
 # Live-release decision status
 
-Checked: 2026-12-04
+Checked: 2026-12-05
 
 Status: **Salesforce CRM and DocuSign DOCU have live runs with source-backed corrected reports. Both runs and their GitHub publication are recorded within 24 hours of the relevant 8-K accepted times. Both original model reports remain failed and preserved.**
 
@@ -43,7 +43,7 @@ Original model report: failed; original refusal marks preserved
 Corrected report: 17/17 Verifier marks correct; worksheet hook passed; final hook 17 passed, 0 refused; offline replay 17 passed, 0 refused
 Evidence: ../runs/live/DOCU_2026-12-03/
 Runtime note: Python 3.12 CLI run; this was not an unaided README ready-check run
-GitHub evidence commit: 9e7ca6081ffeed6c221362cf18ef1f74cf3d1935, pushed to PR #15 at about 11:13 a.m. Eastern on December 4, 2026; PR #15 remains open and unmerged
+GitHub evidence commit: `9e7ca6081ffeed6c221362cf18ef1f74cf3d1935`, included in PR #15. PR #15 was merged into `main` at commit `a09d5888392954fce5fa519c8a99d7a0d6c86b96` on December 4, 2026. PR #16 later merged the UTF-8 punctuation regression test into `main` at `4152ff84ef927ce6fc7d3ee9c15103429951e3fc` on December 5, 2026. The decoder already reads and saves filing text as UTF-8; PR #16 adds test coverage.
 ```
 
 The original model-generated report was refused. The separate deterministic source-backed correction passed the Verifier, worksheet hook, final evidence hook, and offline replay. It includes the Q3 FY2027 release metrics from the saved 8-K lines and the FY2026 annual facts used by the worksheet. The Q3 release facts and zero-debt facts are labeled as text-derived filing facts; they are not XBRL tags. The run and its GitHub publication were completed before the 8-K's 24-hour deadline of 2026-12-04 16:06:45 Eastern Standard Time. The original report and refusal marks remain preserved. No timestamp was backdated.

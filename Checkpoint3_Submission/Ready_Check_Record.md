@@ -4,6 +4,11 @@ Complete this record after the run. The runner must be a team member who did
 not write the README. They must use a fresh clone on their own computer and
 follow the README without help.
 
+## Status after PR #16 merge — 2026-12-05
+
+PR #16 merged into `main` at `4152ff84ef927ce6fc7d3ee9c15103429951e3fc`. It adds a regression test for UTF-8 punctuation. The existing decoder reads SEC bytes as UTF-8, and filing text is saved with explicit UTF-8 encoding. The focused regression test passed. This merge does not count as the ready check; the qualifying run remains pending.
+
+Mrunalini is eligible to perform the next attempt because she did not write the README. She must use a fresh clone of the updated `main` on her own computer, choose the ticker herself, and follow the README without help. Record the actual run below. Keep all prior failed and AI-assisted attempts unchanged.
 ## Run record
 
 | Field | Record |
